@@ -63,7 +63,7 @@
             z-index: 0;
         }
 
-        /* Role Badge: Inilipat sa mismong itinuturo ng arrow (pantay sa green HP/XP bar) */
+        /* Role Badge */
         .cert-top-right-role {
             position: absolute;
             top: 161px;
@@ -77,7 +77,7 @@
             box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
         }
 
-        /* Title Zone: Ibinalik nang bahagya pataas para walang deadspace sa ilalim ng Achievement box */
+        /* Title Zone */
         .cert-title-zone {
             position: absolute;
             top: 270px;
@@ -87,7 +87,7 @@
             text-align: center;
         }
 
-        /* Body Zone: Binalanse ang height para mawala ang sobrang deadspace */
+        /* Body Zone */
         .cert-body-zone {
             position: absolute;
             top: 312px;
@@ -102,7 +102,7 @@
             text-align: center;
         }
 
-        /* Signatories Zone: Sakto sa malinis na parchment area sa itaas ng MENU at START buttons */
+        /* Signatories Zone */
         .cert-signatories-zone {
             position: absolute;
             bottom: 140px;
@@ -286,15 +286,15 @@
 
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label id="label-topic" class="block text-xs font-medium text-slate-300">Quest / Talk Topic</label>
-                            <span id="badge-topic-opt" class="font-mono-tech text-[10px] text-amber-400">Speaker Highlight</span>
+                            <label id="label-topic" class="block text-xs font-medium text-slate-300">Event / Seminar Title (Boxed)</label>
+                            <span id="badge-topic-opt" class="font-mono-tech text-[10px] text-amber-400">Highlighted Box</span>
                         </div>
-                        <input id="input-topic" type="text" value="Survive the Night, Secure Your Bytes: Defensive Packet & Threat Ops" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                        <input id="input-topic" type="text" value="CYBERCRAFT: Cybersecurity Edition - Service Learning Seminar" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Event / Seminar Title</label>
-                        <input id="input-event" type="text" value="CYBERCRAFT: Cybersecurity Edition - Service Learning Semilar" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Theme / Tagline Highlight</label>
+                        <input id="input-event" type="text" value="Survive the Night, Secure Your Bytes-held," oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                     </div>
 
                     <div>
@@ -305,11 +305,11 @@
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Date &amp; Time</label>
-                            <input id="input-date" type="text" value="[DATE]" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                            <input id="input-date" type="text" value="December 7, 2026 (8:00 AM - 12:00 NN)" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Biome / Venue</label>
-                            <input id="input-location" type="text" value="Tanghalang Julian Felipe" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                            <input id="input-location" type="text" value="Tanghalang Julian Felipe (TJF)" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                         </div>
                     </div>
 
@@ -328,8 +328,8 @@
 
                     <div class="p-3.5 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
                         <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Signatory 01 (Left)</p>
-                        <input id="input-sig1-name" type="text" placeholder="Enter signatory 1 name" value="Signatory 1 Name" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
-                        <input id="input-sig1-title" type="text" placeholder="Enter signatory 1 title" value="Signatory 1 Title" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
+                        <input id="input-sig1-name" type="text" placeholder="Enter signatory 1 name" value="Signatory name" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
+                        <input id="input-sig1-title" type="text" placeholder="Enter signatory 1 title" value="Title" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
                         <label for="upload-sig1" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-amber-500/40 text-amber-300 font-mono-tech text-[11px] cursor-pointer">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature (Auto BG Remove)
                         </label>
@@ -338,8 +338,8 @@
 
                     <div class="p-3.5 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
                         <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Signatory 02 (Right)</p>
-                        <input id="input-sig2-name" type="text" placeholder="Enter signatory 2 name" value="Signatory 2 Name" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
-                        <input id="input-sig2-title" type="text" placeholder="Enter signatory 2 title" value="Signatory 2 Title" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
+                        <input id="input-sig2-name" type="text" placeholder="Enter signatory 2 name" value="signatory name" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
+                        <input id="input-sig2-title" type="text" placeholder="Enter signatory 2 title" value="title" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
                         <label for="upload-sig2" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-emerald-500/40 text-emerald-300 font-mono-tech text-[11px] cursor-pointer">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature (Auto BG Remove)
                         </label>
@@ -374,7 +374,6 @@
                 <div id="certificate-sheet" class="certificate-canvas shadow-2xl select-none relative">
                     <img src="bg2.webp" alt="Background Template" class="cert-bg-template" />
 
-
                     <!-- TITLE ZONE -->
                     <div class="cert-title-zone">
                         <h1 id="cert-main-title" contenteditable="true" spellcheck="false" class="font-mc-heading text-[20px] uppercase text-[#1F2937] tracking-wider">
@@ -384,24 +383,8 @@
 
                     <!-- BODY ZONE -->
                     <div class="cert-body-zone">
-                        <!-- LEVEL 99 HUD BAR -->
-                        <div class="flex flex-col items-center">
-                           
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#22C55E] h-full"></span>
-                                <span class="bg-[#15803D] h-full"></span>
-                          
-                        </div>
-
                         <p contenteditable="true" spellcheck="false" class="font-mc-text text-base uppercase text-[#374151]">
-                            This certification is proudly presented to
+                            THIS ENCHANTED SCROLL IS PROUDLY PRESENTED TO
                         </p>
 
                         <div class="w-full max-w-xl pb-1 border-b-2 border-[#6E472B]">
@@ -410,8 +393,18 @@
                             </h2>
                         </div>
 
-                        <p id="cert-citation" contenteditable="true" spellcheck="false" class="font-mc-text text-[20px] max-w-2xl text-[#1F2937] leading-snug">
-                            in grateful recognition of invaluable participation and attendance in <span class="font-bold text-[#15803D]">CYBERCRAFT: Cybersecurity Edition - Service Learning Semilar</span> &mdash;Survive the Night, Secure Your Bytes&mdash;held on <span class="underline">[DATE]</span> , at Tanghalang Julian Felipe.
+                        <p id="cert-citation" contenteditable="true" spellcheck="false" class="font-mc-text text-[19px] max-w-2xl text-[#1F2937] leading-snug">
+                            in grateful recognition of invaluable participation and attendance in
+                        </p>
+
+                        <div id="cert-topic-box" class="px-5 py-1 bg-[#E6D6AE]/90 border-2 border-[#6E472B] max-w-2xl">
+                            <p id="cert-topic" data-sync="input-topic" contenteditable="true" spellcheck="false" class="font-mc-text text-[18px] font-bold text-[#111827]">
+                                &ldquo;CYBERCRAFT: Cybersecurity Edition - Service Learning Seminar&rdquo;
+                            </p>
+                        </div>
+
+                        <p class="font-mc-text text-[18px] max-w-2xl text-[#1F2937] leading-snug">
+                            <strong id="cert-event" data-sync="input-event" contenteditable="true" spellcheck="false" class="text-[#15803D]">Survive the Night, Secure Your Bytes-held,</strong> on <span id="cert-date" data-sync="input-date" contenteditable="true" spellcheck="false" class="underline">December 7, 2026 (8:00 AM - 12:00 NN)</span> at <span id="cert-location" data-sync="input-location" contenteditable="true" spellcheck="false" class="underline">Tanghalang Julian Felipe (TJF)</span>.
                         </p>
 
                         <p id="cert-footer" contenteditable="true" spellcheck="false" class="font-mc-text text-xs uppercase tracking-wider text-[#4B5563]"></p>
@@ -429,8 +422,8 @@
                                     />
                                 </div>
                                 <div class="border-t-2 border-[#5A381E] pt-1">
-                                    <p id="cert-sig1-name" data-sync="input-sig1-name" contenteditable="true" spellcheck="false" class="font-mc-text text-lg font-bold text-[#111827]">Signatory 1 Name</p>
-                                    <p id="cert-sig1-title" data-sync="input-sig1-title" contenteditable="true" spellcheck="false" class="font-mc-text text-xs text-[#4B5563]">Signatory 1 Title</p>
+                                    <p id="cert-sig1-name" data-sync="input-sig1-name" contenteditable="true" spellcheck="false" class="font-mc-text text-base font-bold text-[#111827]">Signatory name</p>
+                                    <p id="cert-sig1-title" data-sync="input-sig1-title" contenteditable="true" spellcheck="false" class="font-mc-text text-xs text-[#4B5563]">Title</p>
                                 </div>
                             </div>
 
@@ -445,8 +438,8 @@
                                     />
                                 </div>
                                 <div class="border-t-2 border-[#5A381E] pt-1">
-                                    <p id="cert-sig2-name" data-sync="input-sig2-name" contenteditable="true" spellcheck="false" class="font-mc-text text-lg font-bold text-[#111827]">Signatory 2 Name</p>
-                                    <p id="cert-sig2-title" data-sync="input-sig2-title" contenteditable="true" spellcheck="false" class="font-mc-text text-xs text-[#4B5563]">Signatory 2 Title</p>
+                                    <p id="cert-sig2-name" data-sync="input-sig2-name" contenteditable="true" spellcheck="false" class="font-mc-text text-base font-bold text-[#111827]">signatory name</p>
+                                    <p id="cert-sig2-title" data-sync="input-sig2-title" contenteditable="true" spellcheck="false" class="font-mc-text text-xs text-[#4B5563]">title</p>
                                 </div>
                             </div>
                         </div>
@@ -519,13 +512,6 @@
                 ? 'flex flex-col items-start p-3 rounded-xl border bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm'
                 : 'flex flex-col items-start p-3 rounded-xl border bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60';
 
-            document.getElementById('label-topic').textContent = type === 'speaker'
-                ? 'Quest / Talk Topic'
-                : 'Quest / Workshop Focus (Optional)';
-            document.getElementById('badge-topic-opt').textContent = type === 'speaker'
-                ? 'Speaker Highlight'
-                : 'Optional';
-
             const idInput = document.getElementById('input-cert-id');
             if (type === 'participant' && idInput.value.startsWith('MC-SPK-')) {
                 idInput.value = idInput.value.replace('MC-SPK-', 'MC-PLY-');
@@ -537,48 +523,36 @@
             updateCertificate();
         }
 
-        let citationEdited = false;
-
         function setText(id, value) {
             const el = document.getElementById(id);
             if (el && document.activeElement !== el) el.textContent = value;
         }
 
-        function buildCitation(eventTitle, dateText, locationText) {
-            const cleanEvent = eventTitle || 'CYBERCRAFT: Cybersecurity Edition - Service Learning Semilar';
-            const cleanDate = dateText || '[DATE]';
-            const cleanLocation = locationText || 'Tanghalang Julian Felipe';
-            return `in grateful recognition of invaluable participation and attendance in <span class="font-bold text-[#15803D]">${cleanEvent}</span> &mdash;Survive the Night, Secure Your Bytes&mdash;held on <span class="underline">${cleanDate}</span> , at ${cleanLocation}.`;
-        }
-
-        // Role badge, title and citation defaults for the chosen certificate type
         function applyTypeDefaults() {
             const speaker = currentType === 'speaker';
-            const badge = document.getElementById('cert-top-role-text');
-            if (badge) {
-                badge.textContent = speaker ? 'GUEST SPEAKER' : 'QUEST PLAYER';
-                badge.className = 'font-mc-heading text-[8px] uppercase tracking-wider ' + (speaker ? 'text-[#FACC15]' : 'text-[#4ADE80]');
-            }
             document.getElementById('cert-main-title').textContent = speaker ? 'CERTIFICATE OF APPRECIATION' : 'CERTIFICATE OF PARTICIPATION';
-            citationEdited = false;
         }
 
         function updateCertificate() {
             const val = id => document.getElementById(id).value;
-            const eventTitle = val('input-event').trim();
-            const dateText = val('input-date').trim();
-            const locationText = val('input-location').trim();
+            const topic = val('input-topic').trim();
 
             setText('cert-recipient', val('input-recipient').trim() || 'Recipient Name');
-            setText('cert-sig1-name', val('input-sig1-name').trim() || 'Signatory 1 Name');
-            setText('cert-sig1-title', val('input-sig1-title').trim() || 'Signatory 1 Title');
-            setText('cert-sig2-name', val('input-sig2-name').trim() || 'Signatory 2 Name');
-            setText('cert-sig2-title', val('input-sig2-title').trim() || 'Signatory 2 Title');
+            setText('cert-event', val('input-event').trim() || 'Survive the Night, Secure Your Bytes-held,');
+            setText('cert-date', val('input-date').trim());
+            setText('cert-location', val('input-location').trim());
+            setText('cert-sig1-name', val('input-sig1-name'));
+            setText('cert-sig1-title', val('input-sig1-title'));
+            setText('cert-sig2-name', val('input-sig2-name'));
+            setText('cert-sig2-title', val('input-sig2-title'));
             setText('cert-footer', [val('input-guild').trim(), val('input-cert-id').trim()].filter(Boolean).join(' \u2022 '));
 
-            const citationEl = document.getElementById('cert-citation');
-            if (!citationEdited && document.activeElement !== citationEl) {
-                citationEl.innerHTML = buildCitation(eventTitle, dateText, locationText);
+            const topicBox = document.getElementById('cert-topic-box');
+            if (topic) {
+                topicBox.classList.remove('hidden');
+                setText('cert-topic', `\u201C${topic}\u201D`);
+            } else {
+                topicBox.classList.add('hidden');
             }
         }
 
@@ -594,10 +568,14 @@
                     document.execCommand('insertText', false, text);
                 });
                 el.addEventListener('input', () => {
-                    if (el.id === 'cert-citation') citationEdited = true;
                     const target = el.dataset.sync;
                     if (target) {
-                        document.getElementById(target).value = el.textContent;
+                        let text = el.textContent;
+                        if (el.id === 'cert-topic') text = text.replace(/^[\u201C"\s]+|[\u201D"\s]+$/g, '');
+                        document.getElementById(target).value = text;
+                        if (el.id === 'cert-topic') {
+                            document.getElementById('cert-topic-box').classList.toggle('hidden', !document.getElementById('input-topic').value.trim());
+                        }
                     }
                 });
                 el.addEventListener('blur', () => { if (el.dataset.sync) updateCertificate(); });
@@ -681,7 +659,6 @@
             document.getElementById('batch-count-badge').classList.add('hidden');
         }
 
-        // Build one page per name right before the browser prints (works for the button and Ctrl+P)
         function buildBatchPrint() {
             const container = document.getElementById('print-batch');
             container.innerHTML = '';
@@ -717,13 +694,12 @@
         function printCertificate() { window.print(); }
 
         function resetDefaults() {
-            citationEdited = false;
             document.getElementById('input-recipient').value = 'Recipient Name';
-            document.getElementById('input-topic').value = 'Survive the Night, Secure Your Bytes: Defensive Packet & Threat Ops';
-            document.getElementById('input-event').value = 'CYBERCRAFT: Cybersecurity Edition - Service Learning Semilar';
+            document.getElementById('input-topic').value = 'CYBERCRAFT: Cybersecurity Edition - Service Learning Seminar';
+            document.getElementById('input-event').value = 'Survive the Night, Secure Your Bytes-held,';
             document.getElementById('input-guild').value = 'CYBERCRAFT • CYBERSECURITY EDITION • SERVICE LEARNING';
-            document.getElementById('input-date').value = '[DATE]';
-            document.getElementById('input-location').value = 'Tanghalang Julian Felipe';
+            document.getElementById('input-date').value = 'December 7, 2026 (8:00 AM - 12:00 NN)';
+            document.getElementById('input-location').value = 'Tanghalang Julian Felipe (TJF)';
             updateCertificate();
         }
     </script>
