@@ -30,12 +30,6 @@
             image-rendering: pixelated;
         }
 
-        .font-mc-text {
-            font-family: var(--font-pixel-body);
-            letter-spacing: 0.03em;
-            line-height: 1.15;
-        }
-
         .font-mono-tech {
             font-family: var(--font-mono);
         }
@@ -63,54 +57,19 @@
             z-index: 0;
         }
 
-        .pixel-title-main {
-            font-family: var(--font-pixel-title);
-            font-size: 36px;
-            letter-spacing: 0.06em;
-            background: linear-gradient(180deg, #D6C345 0%, #74A832 52%, #296B25 84%, #0C1C4A 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(2.5px 2.5px 0px #1C1917);
-            line-height: 1.15;
-        }
-
-        .pixel-title-main.custom-color {
-            background: none;
-            -webkit-background-clip: border-box;
-            background-clip: border-box;
-            -webkit-text-fill-color: currentColor;
-        }
-
-        .pixel-title-sub {
-            font-family: var(--font-pixel-title);
-            font-size: 16px;
-            letter-spacing: 0.06em;
-            background: linear-gradient(180deg, #D6C345 0%, #74A832 54%, #296B25 84%, #0C1C4A 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(2px 2px 0px #1C1917);
-            line-height: 1.25;
-        }
-
-        .pixel-title-sub.custom-color {
-            background: none;
-            -webkit-background-clip: border-box;
-            background-clip: border-box;
-            -webkit-text-fill-color: currentColor;
-        }
-
+        /* Exact NAME styling matching image_e9b0e0.png */
         .pixel-recipient-name {
             font-family: var(--font-pixel-title);
-            font-size: 27px;
-            letter-spacing: 0.05em;
-            background: linear-gradient(180deg, #F4861C 0%, #F8B62B 55%, #FCE359 100%);
+            font-size: 32px;
+            letter-spacing: 0.08em;
+            background: linear-gradient(180deg, #F58216 0%, #F9B32A 55%, #FCE65B 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(2.5px 2.5px 0px #291D12);
-            line-height: 1.25;
+            filter: drop-shadow(3px 3px 0px #3D383A);
+            line-height: 1.2;
+            display: inline-block;
+            padding: 2px 6px;
         }
 
         .pixel-recipient-name.custom-color {
@@ -120,70 +79,31 @@
             -webkit-text-fill-color: currentColor;
         }
 
-        .cert-title-zone {
-            position: absolute;
-            top: 220px;
-            left: 140px;
-            right: 140px;
-            z-index: 10;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 19px;
-        }
-
-        .cert-intro-zone {
-            position: absolute;
-            top: 320px;
-            left: 200px;
-            right: 200px;
-            z-index: 10;
-            display: flex;
-            justify-content: center;
-            text-align: center;
-        }
-
+        /* Positioned directly above the signature/recipient line in PARTICIPATION (1).jpg */
         .cert-recipient-zone {
             position: absolute;
-            top: 360px;
-            left: 185px;
-            right: 185px;
-            z-index: 10;
-            display: flex;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .cert-details-zone {
-            position: absolute;
-            top: 424px;
-            left: 185px;
-            right: 185px;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .cert-footer-zone {
-            position: absolute;
-            top: 536px;
-            left: 220px;
-            right: 220px;
-            z-index: 10;
-            display: flex;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .cert-signatories-zone {
-            position: absolute;
-            top: 580px;
+            top: 356px;
             left: 195px;
             right: 195px;
             z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Optional E-Signature overlay zones aligned above signatory lines */
+        .cert-signatories-zone {
+            position: absolute;
+            top: 562px;
+            left: 195px;
+            right: 195px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .cert-signatories-zone .cert-draggable {
+            pointer-events: auto;
         }
 
         /* Draggable + Editable Blocks */
@@ -213,13 +133,13 @@
 
         .drag-handle-pill {
             position: absolute;
-            top: -16px;
+            top: -18px;
             left: 50%;
             transform: translateX(-50%);
             display: none;
             align-items: center;
             gap: 3px;
-            padding: 1px 6px;
+            padding: 2px 7px;
             border-radius: 5px;
             background: #0F172A;
             color: #FCE359;
@@ -245,25 +165,9 @@
             cursor: text;
             outline: none;
         }
+
         .certificate-canvas [contenteditable="true"]:focus {
             background: rgba(255, 255, 255, 0.22);
-        }
-
-        @media print {
-            .certificate-canvas [contenteditable="true"],
-            .certificate-canvas [contenteditable="true"]:hover,
-            .certificate-canvas [contenteditable="true"]:focus,
-            .cert-draggable,
-            .cert-draggable:hover,
-            .cert-draggable.is-selected {
-                outline: none !important;
-                background: none !important;
-                box-shadow: none !important;
-            }
-            .drag-handle-pill,
-            #floating-format-bar {
-                display: none !important;
-            }
         }
 
         .sig-img-render {
@@ -271,10 +175,22 @@
             filter: contrast(1.15);
         }
 
+        #print-batch {
+            display: none;
+        }
+
+        /* =========================================================
+           FIXED PRINT STYLES (Exact 1-Page A4 Landscape, Zero Clipping)
+           ========================================================= */
         @media print {
             @page {
-                size: A4 landscape;
+                size: 297mm 210mm;
                 margin: 0;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
             html, body {
@@ -282,62 +198,106 @@
                 height: 210mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                background: transparent !important;
-                overflow: hidden !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-
-            .no-print { display: none !important; }
-
-            #preview-viewport {
-                position: fixed !important;
-                inset: 0 !important;
-                width: 297mm !important;
-                height: 210mm !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                background: none !important;
+                background: #FFFFFF !important;
                 display: block !important;
                 overflow: hidden !important;
             }
 
-            #scale-wrapper {
-                transform: none !important;
+            .no-print,
+            .drag-handle-pill,
+            #floating-format-bar {
+                display: none !important;
+            }
+
+            .certificate-canvas [contenteditable="true"],
+            .certificate-canvas [contenteditable="true"]:hover,
+            .certificate-canvas [contenteditable="true"]:focus,
+            .cert-draggable,
+            .cert-draggable:hover,
+            .cert-draggable.is-selected {
+                outline: none !important;
+                background-color: transparent !important;
+                box-shadow: none !important;
+            }
+
+            /* Break out of flex layout so preview doesn't shrink or offset */
+            body > div {
+                display: block !important;
                 width: 297mm !important;
                 height: 210mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+            }
+
+            #preview-viewport {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                overflow: hidden !important;
+                background: transparent !important;
+            }
+
+            #scale-wrapper {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 1122.52px !important;
+                height: 793.7px !important;
+                transform-origin: top left !important;
+                /* Exact scale factor: 297mm (1122.52px) -> fills full A4 sheet cleanly */
+                transform: scale(1) !important;
                 margin: 0 !important;
                 padding: 0 !important;
             }
 
             .certificate-canvas {
-                width: 297mm !important;
-                height: 210mm !important;
+                width: 1122.52px !important;
+                height: 793.7px !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 page-break-after: avoid !important;
                 page-break-inside: avoid !important;
             }
-        }
 
-        #print-batch { display: none; }
-        @media print {
-            html.printing-batch, body.printing-batch {
+            /* Batch Multi-Page Print Mode */
+            html.printing-batch,
+            body.printing-batch {
                 height: auto !important;
                 overflow: visible !important;
             }
-            body.printing-batch #preview-viewport { display: none !important; }
-            body.printing-batch #print-batch { display: block !important; }
-            #print-batch .print-page {
-                width: 297mm;
-                height: 210mm;
-                overflow: hidden;
-                break-after: page;
-                page-break-after: always;
+
+            body.printing-batch #preview-viewport {
+                display: none !important;
             }
+
+            body.printing-batch #print-batch {
+                display: block !important;
+                width: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            #print-batch .print-page {
+                width: 297mm !important;
+                height: 210mm !important;
+                overflow: hidden !important;
+                position: relative !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
             #print-batch .print-page:last-child {
-                break-after: auto;
-                page-break-after: auto;
+                page-break-after: auto !important;
+                break-after: auto !important;
             }
         }
     </style>
@@ -352,14 +312,14 @@
             </div>
             <div>
                 <span class="font-mc-heading text-white text-xs sm:text-sm">CYBERCRAFT CERTIFICATE STUDIO</span>
-                <p class="text-[11px] text-slate-400 hidden md:block">Drag, Edit &amp; Format &bull; ISO A4 Landscape</p>
+                <p class="text-[11px] text-slate-400 hidden md:block">Name-Only Overlay &bull; ISO A4 Landscape</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-            <button onclick="resetLayoutAndStyles()" title="Reset dragged positions and text styles" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111827] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium transition-all cursor-pointer">
+            <button onclick="resetLayoutAndStyles()" title="Reset dragged position and font styles" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111827] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium transition-all cursor-pointer">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span class="hidden md:inline">Reset Layout</span>
+                <span class="hidden md:inline">Reset Position</span>
             </button>
 
             <button onclick="toggleBatchModal(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-all cursor-pointer">
@@ -379,102 +339,54 @@
     <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
         <!-- SIDEBAR CONTROLS -->
-        <aside class="no-print w-full lg:w-[410px] xl:w-[440px] bg-[#0B1120] border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col lg:h-[calc(100vh-4rem)] overflow-y-auto shrink-0">
+        <aside class="no-print w-full lg:w-[390px] xl:w-[420px] bg-[#0B1120] border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col lg:h-[calc(100vh-4rem)] overflow-y-auto shrink-0">
             <div class="p-5 space-y-5">
 
-                <!-- 01 // CERTIFICATE QUEST TYPE -->
-                <div class="space-y-2">
-                    <label class="block font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">01 // Certificate Quest Type</label>
-                    <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-[#111827] border border-slate-800">
-                        <button id="type-speaker" onclick="setCertType('speaker')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
-                            <div class="flex items-center justify-between w-full mb-1">
-                                <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono-tech font-bold text-[10px]">SPEAKER</span>
-                                <i data-lucide="mic-2" class="w-4 h-4 text-amber-400"></i>
-                            </div>
-                            <span class="text-xs font-bold leading-tight">Certificate of Appreciation</span>
-                        </button>
-                        <button id="type-participant" onclick="setCertType('participant')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm">
-                            <div class="flex items-center justify-between w-full mb-1">
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-tech font-bold text-[10px]">PLAYER</span>
-                                <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
-                            </div>
-                            <span class="text-xs font-bold leading-tight">Certificate of Participation</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 02 // EDITABLE CERTIFICATE TEXT -->
-                <div class="space-y-3.5 pt-2 border-t border-slate-800/80">
+                <!-- 01 // RECIPIENT NAME -->
+                <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono-tech text-[11px] uppercase tracking-wider text-emerald-400">02 // Editable Text</span>
-                        <button onclick="resetDefaults()" class="text-[11px] font-mono-tech text-slate-400 hover:text-amber-400">Reset Event</button>
+                        <span class="font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">01 // Recipient Name</span>
+                        <button onclick="resetDefaults()" class="text-[11px] font-mono-tech text-slate-400 hover:text-amber-400 cursor-pointer">Reset Name</button>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Presentation Line</label>
-                        <input id="input-intro" type="text" value="This certificate is proudly presented to" oninput="updateCertificate()" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Recipient Full Name</label>
-                        <input id="input-recipient" type="text" placeholder="Enter recipient full name" value="NAME" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white font-medium uppercase">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Citation Intro Line</label>
-                        <input id="input-citation" type="text" value="in grateful recognition of invaluable participation and attendance in" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Event &amp; Theme Line</label>
-                        <input id="input-event-line" type="text" value="CYBERCRAFT: Cybersecurity Edition – Survive the Night, Secure Your Bytes" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1">Date &amp; Time</label>
-                            <input id="input-date" type="text" value="December 7, 2026 8:00 AM - 12:00 NN" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1">Biome / Venue</label>
-                            <input id="input-location" type="text" value="Tanghalang Julian Felipe (TJF)" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Guild / Host Organization</label>
-                        <input id="input-guild" type="text" value="CYBERCRAFT • CYBERSECURITY EDITION • SERVICE LEARNING" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                    </div>
-
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-medium text-slate-300">Quest Serial ID</label>
-                            <button onclick="generateCertId()" type="button" class="text-[10px] font-mono-tech text-cyan-400 hover:text-cyan-300">Randomize ID</button>
-                        </div>
-                        <input id="input-cert-id" type="text" value="REF-2026-7842" oninput="updateCertificate()" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono-tech text-xs text-emerald-400">
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name (Auto-Uppercase)</label>
+                        <input id="input-recipient" type="text" placeholder="Enter recipient full name" value="NAME" oninput="updateCertificate()" class="w-full px-3.5 py-3 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white font-bold uppercase tracking-wider">
+                        <p class="text-[11px] text-slate-400 mt-1.5">Tip: Click the name on the certificate to resize, change color, or drag its position.</p>
                     </div>
                 </div>
 
-                <!-- 03 // SIGNATORIES & E-SIGNATURE UPLOAD -->
-                <div class="space-y-3.5 pt-3 border-t border-slate-800/80">
-                    <span class="block font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">03 // Signatories &amp; E-Signature Upload</span>
+                <!-- 02 // CERTIFICATE TEMPLATE IMAGE -->
+                <div class="space-y-2.5 pt-3 border-t border-slate-800/80">
+                    <span class="block font-mono-tech text-[11px] uppercase tracking-wider text-emerald-400">02 // Certificate Background</span>
+                    <label for="upload-bg-template" class="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-xl bg-[#111827] hover:bg-slate-800 border border-dashed border-emerald-500/40 text-emerald-300 font-mono-tech text-xs cursor-pointer transition-all">
+                        <i data-lucide="image" class="w-4 h-4"></i> Swap Template Image (Optional)
+                    </label>
+                    <input id="upload-bg-template" type="file" accept="image/*" onchange="handleTemplateUpload(event)" class="hidden">
+                </div>
 
-                    <div class="p-3.5 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
-                        <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Signatory 01 (Left)</p>
-                        <input id="input-sig1-name" type="text" placeholder="Enter signatory 1 name" value="MS. MARIVIC R. MITSCHEK" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
-                        <input id="input-sig1-title" type="text" placeholder="Enter signatory 1 title" value="DEAN, COLLEGE OF INFORMATION AND COMPUTER STUDIES" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
+                <!-- 03 // OPTIONAL E-SIGNATURES -->
+                <div class="space-y-3 pt-3 border-t border-slate-800/80">
+                    <span class="block font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">03 // Optional E-Signature Overlay</span>
+
+                    <div class="p-3 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Left Signatory (Ms. Marivic R. Mitschek)</p>
+                            <button type="button" onclick="clearSignature(1)" class="text-[10px] font-mono-tech text-rose-400 hover:underline">Clear</button>
+                        </div>
                         <label for="upload-sig1" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-amber-500/40 text-amber-300 font-mono-tech text-[11px] cursor-pointer">
-                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature (Auto BG Remove)
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature 1
                         </label>
                         <input id="upload-sig1" type="file" accept="image/*" onchange="handleSignatureUpload(1, event)" class="hidden">
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
-                        <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Signatory 02 (Right)</p>
-                        <input id="input-sig2-name" type="text" placeholder="Enter signatory 2 name" value="MS. RODA N. SANARES" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
-                        <input id="input-sig2-title" type="text" placeholder="Enter signatory 2 title" value="DIRECTOR OF CDLM" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
+                    <div class="p-3 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Right Signatory (Ms. Roda N. Sanares)</p>
+                            <button type="button" onclick="clearSignature(2)" class="text-[10px] font-mono-tech text-rose-400 hover:underline">Clear</button>
+                        </div>
                         <label for="upload-sig2" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-emerald-500/40 text-emerald-300 font-mono-tech text-[11px] cursor-pointer">
-                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature (Auto BG Remove)
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature 2
                         </label>
                         <input id="upload-sig2" type="file" accept="image/*" onchange="handleSignatureUpload(2, event)" class="hidden">
                     </div>
@@ -489,27 +401,15 @@
             <!-- Floating Text Format Toolbar -->
             <div id="floating-format-bar" class="no-print hidden sticky top-2 z-40 mb-3 px-3 py-1.5 rounded-2xl bg-[#111827]/95 backdrop-blur-md border border-amber-400/40 shadow-2xl flex flex-wrap items-center gap-1.5 text-xs text-slate-200">
                 <span id="active-block-label" class="font-mono-tech text-[10px] text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">
-                    SELECTED
+                    RECIPIENT NAME
                 </span>
 
                 <button type="button" onclick="adjustSelectedFontSize(-2)" title="Decrease Font Size" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
                     <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                 </button>
-                <span id="fmt-font-size" class="font-mono-tech text-[11px] text-emerald-300 min-w-[38px] text-center">20px</span>
+                <span id="fmt-font-size" class="font-mono-tech text-[11px] text-emerald-300 min-w-[38px] text-center">32px</span>
                 <button type="button" onclick="adjustSelectedFontSize(2)" title="Increase Font Size" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                </button>
-
-                <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
-
-                <button type="button" onclick="toggleFormatStyle('bold')" title="Bold" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
-                    <i data-lucide="bold" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="toggleFormatStyle('italic')" title="Italic" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
-                    <i data-lucide="italic" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" onclick="toggleFormatStyle('underline')" title="Underline" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
-                    <i data-lucide="underline" class="w-3.5 h-3.5"></i>
                 </button>
 
                 <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
@@ -526,12 +426,12 @@
 
                 <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
 
-                <label title="Text Color" class="flex items-center gap-1 px-1.5 py-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+                <label title="Custom Solid Color" class="flex items-center gap-1 px-1.5 py-1 rounded-lg hover:bg-slate-800 cursor-pointer">
                     <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <input id="fmt-color-picker" type="color" value="#7a4924" oninput="applyTextColor(this.value)" class="w-5 h-5 bg-transparent border-0 cursor-pointer">
+                    <input id="fmt-color-picker" type="color" value="#F8B62B" oninput="applyTextColor(this.value)" class="w-5 h-5 bg-transparent border-0 cursor-pointer">
                 </label>
 
-                <button type="button" onclick="resetSelectedBlock()" title="Reset This Block" class="px-2 py-1 rounded-lg hover:bg-rose-500/20 text-rose-300 font-mono-tech text-[10px] cursor-pointer">
+                <button type="button" onclick="resetSelectedBlock()" title="Reset Style & Position" class="px-2 py-1 rounded-lg hover:bg-rose-500/20 text-rose-300 font-mono-tech text-[10px] cursor-pointer">
                     Reset
                 </button>
             </div>
@@ -543,50 +443,24 @@
                     Batch Queue: <strong id="batch-position">1 / 1</strong>
                 </span>
                 <div class="flex items-center gap-1">
-                    <button onclick="stepBatch(-1)" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+                    <button onclick="stepBatch(-1)" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="stepBatch(1)" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+                    <button onclick="stepBatch(1)" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <button onclick="clearBatch()" class="text-[11px] font-mono-tech text-rose-400 hover:text-rose-300 pl-2 border-l border-slate-700">Exit Batch</button>
+                <button onclick="clearBatch()" class="text-[11px] font-mono-tech text-rose-400 hover:text-rose-300 pl-2 border-l border-slate-700 cursor-pointer">Exit Batch</button>
             </div>
 
             <div id="scale-wrapper" class="origin-top transition-transform duration-150">
                 <div id="certificate-sheet" class="certificate-canvas shadow-2xl select-none relative">
-                    <img src="PARTICIPATION.webp" alt="Background Template" class="cert-bg-template" />
+                    <!-- Uses your complete certificate template -->
+                    <img id="cert-bg-img" src="PARTICIPATION.webp" alt="Certificate Background Template" class="cert-bg-template" />
 
-                    <!-- TITLE ZONE -->
-                    <div class="cert-title-zone">
-                        <div class="cert-draggable" data-drag-id="main-title" data-label="MAIN TITLE">
-                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                            <h1 id="cert-main-title" contenteditable="true" spellcheck="false" class="pixel-title-main uppercase">
-                                CERTIFICATE
-                            </h1>
-                        </div>
-
-                        <div class="cert-draggable" data-drag-id="sub-title" data-label="SUBTITLE">
-                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                            <h2 id="cert-sub-title" contenteditable="true" spellcheck="false" class="pixel-title-sub uppercase">
-                                OF PARTICIPATION
-                            </h2>
-                        </div>
-                    </div>
-
-                    <!-- INTRO LINE ZONE -->
-                    <div class="cert-intro-zone">
-                        <div class="cert-draggable" data-drag-id="intro-line" data-label="PRESENTED TO BOX">
-                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                            <p id="cert-intro-line" data-sync="input-intro" contenteditable="true" spellcheck="false" class="font-mc-text text-[21px] text-[#4A4642]">
-                                This certificate is proudly presented to
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- RECIPIENT NAME ZONE -->
+                    <!-- RECIPIENT NAME ONLY (Same font & gradient design as image_e9b0e0.png) -->
                     <div class="cert-recipient-zone">
-                        <div class="cert-draggable w-full pb-2.5 border-b-[1.5px] border-[#6E472B]" data-drag-id="recipient-block" data-label="RECIPIENT NAME">
+                        <div class="cert-draggable w-full" data-drag-id="recipient-block" data-label="RECIPIENT NAME">
                             <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
                             <h2 id="cert-recipient" data-sync="input-recipient" contenteditable="true" spellcheck="false" class="pixel-recipient-name uppercase">
                                 NAME
@@ -594,66 +468,22 @@
                         </div>
                     </div>
 
-                    <!-- CITATION & EVENT DETAILS ZONE -->
-                    <div class="cert-details-zone">
-                        <div class="cert-draggable space-y-1 max-w-3xl" data-drag-id="event-block" data-label="EVENT DETAILS">
-                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                            <p id="cert-citation" data-sync="input-citation" contenteditable="true" spellcheck="false" class="font-mc-text text-[20px] text-[#1F1D1B]">
-                                in grateful recognition of invaluable participation and attendance in
-                            </p>
-
-                            <p id="cert-event-line" data-sync="input-event-line" contenteditable="true" spellcheck="false" class="font-mc-text text-[21px] font-bold text-[#7A4924]">
-                                CYBERCRAFT: Cybersecurity Edition – Survive the Night, Secure Your Bytes
-                            </p>
-
-                            <p id="cert-schedule-line" class="font-mc-text text-[20px] text-[#1F1D1B]">
-                                held on <strong id="cert-date" data-sync="input-date" contenteditable="true" spellcheck="false" class="text-[#7A4924] font-bold">December 7, 2026 8:00 AM - 12:00 NN</strong> at <strong id="cert-location" data-sync="input-location" contenteditable="true" spellcheck="false" class="text-[#7A4924] font-bold">Tanghalang Julian Felipe (TJF)</strong>
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- FOOTER / SERIAL ID ZONE -->
-                    <div class="cert-footer-zone">
-                        <div class="cert-draggable" data-drag-id="footer-line" data-label="FOOTER / ID">
-                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                            <p id="cert-footer" contenteditable="true" spellcheck="false" class="font-mc-text text-[12px] tracking-wider text-[#4A4642]">
-                                CYBERCRAFT &bull; CYBERSECURITY EDITION &bull; SERVICE LEARNING &bull; REF-2026-7842
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- SIGNATORIES ZONE -->
+                    <!-- OPTIONAL E-SIGNATURES OVERLAY -->
                     <div class="cert-signatories-zone">
                         <div class="grid grid-cols-12 items-end gap-12">
-                            <div class="col-span-5 text-center cert-draggable" data-drag-id="sig1-block" data-label="SIGNATORY 01">
+                            <div class="col-span-5 text-center cert-draggable" data-drag-id="sig1-block" data-label="SIGNATURE 1">
                                 <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                                <div class="h-10 flex items-end justify-center overflow-visible mb-0.5">
-                                    <img
-                                        id="cert-sig1-img"
-                                        alt="Signature 1"
-                                        class="sig-img-render hidden max-h-10 w-auto object-contain"
-                                    />
-                                </div>
-                                <div class="border-t-[1.5px] border-[#5A381E] pt-1">
-                                    <p id="cert-sig1-name" data-sync="input-sig1-name" contenteditable="true" spellcheck="false" class="font-mc-text text-[17px] font-bold text-[#1F1D1B] uppercase">MS. MARIVIC R. MITSCHEK</p>
-                                    <p id="cert-sig1-title" data-sync="input-sig1-title" contenteditable="true" spellcheck="false" class="font-mc-text text-[12px] text-[#4A4642] uppercase">DEAN, COLLEGE OF INFORMATION AND COMPUTER STUDIES</p>
+                                <div class="h-12 flex items-end justify-center overflow-visible">
+                                    <img id="cert-sig1-img" alt="Signature 1" class="sig-img-render hidden max-h-12 w-auto object-contain" />
                                 </div>
                             </div>
 
                             <div class="col-span-2"></div>
 
-                            <div class="col-span-5 text-center cert-draggable" data-drag-id="sig2-block" data-label="SIGNATORY 02">
+                            <div class="col-span-5 text-center cert-draggable" data-drag-id="sig2-block" data-label="SIGNATURE 2">
                                 <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
-                                <div class="h-10 flex items-end justify-center overflow-visible mb-0.5">
-                                    <img
-                                        id="cert-sig2-img"
-                                        alt="Signature 2"
-                                        class="sig-img-render hidden max-h-10 w-auto object-contain"
-                                    />
-                                </div>
-                                <div class="border-t-[1.5px] border-[#5A381E] pt-1">
-                                    <p id="cert-sig2-name" data-sync="input-sig2-name" contenteditable="true" spellcheck="false" class="font-mc-text text-[17px] font-bold text-[#1F1D1B] uppercase">MS. RODA N. SANARES</p>
-                                    <p id="cert-sig2-title" data-sync="input-sig2-title" contenteditable="true" spellcheck="false" class="font-mc-text text-[12px] text-[#4A4642] uppercase">DIRECTOR OF CDLM</p>
+                                <div class="h-12 flex items-end justify-center overflow-visible">
+                                    <img id="cert-sig2-img" alt="Signature 2" class="sig-img-render hidden max-h-12 w-auto object-contain" />
                                 </div>
                             </div>
                         </div>
@@ -675,23 +505,23 @@
                     <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
                     <span>BATCH RECIPIENT QUEUE</span>
                 </div>
-                <button onclick="toggleBatchModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700">
+                <button onclick="toggleBatchModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4">
-                <textarea id="batch-textarea" rows="5" placeholder="Enter one name per line..."
-                    class="w-full p-3 rounded-xl bg-[#0B1120] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono-tech text-xs text-slate-200"></textarea>
+                <p class="text-xs text-slate-400">Paste one recipient name per line. Clicking <strong class="text-slate-200">Print / Save PDF</strong> will print one A4 certificate per person.</p>
+                <textarea id="batch-textarea" rows="6" placeholder="JUAN DELA CRUZ&#10;MARIA CLARA SANTOS&#10;JOSE RIZAL"
+                    class="w-full p-3 rounded-xl bg-[#0B1120] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono-tech text-xs text-slate-200 uppercase"></textarea>
                 <div class="flex justify-end gap-2">
-                    <button onclick="toggleBatchModal(false)" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-xs text-slate-300">Cancel</button>
-                    <button onclick="applyBatchList()" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Load Queue</button>
+                    <button onclick="toggleBatchModal(false)" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-xs text-slate-300 cursor-pointer">Cancel</button>
+                    <button onclick="applyBatchList()" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs cursor-pointer">Load Queue</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        let currentType = 'participant';
         let batchList = [];
         let batchIndex = 0;
         let selectedBlock = null;
@@ -702,7 +532,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            applyTypeDefaults();
             updateCertificate();
             setupEditableCert();
             setupDragAndFormat();
@@ -737,7 +566,7 @@
             const id = block.dataset.dragId;
             if (!id) return;
             if (!blockTransforms[id]) {
-                blockTransforms[id] = { x: 0, y: 0, fontSize: null, color: null, align: null, bold: null, italic: null, underline: null };
+                blockTransforms[id] = { x: 0, y: 0, fontSize: null, color: null, align: null };
             }
             const t = blockTransforms[id];
             block.style.transform = `translate(${t.x}px, ${t.y}px)`;
@@ -754,9 +583,6 @@
                     el.style.color = t.color;
                 }
                 if (t.align) el.style.textAlign = t.align;
-                if (t.bold !== null) el.style.fontWeight = t.bold ? '700' : '400';
-                if (t.italic !== null) el.style.fontStyle = t.italic ? 'italic' : 'normal';
-                if (t.underline !== null) el.style.textDecoration = t.underline ? 'underline' : 'none';
             });
         }
 
@@ -777,7 +603,7 @@
 
             const target = getPrimaryEditable(selectedBlock);
             if (target) {
-                const computedSize = parseFloat(window.getComputedStyle(target).fontSize) || 20;
+                const computedSize = parseFloat(window.getComputedStyle(target).fontSize) || 32;
                 document.getElementById('fmt-font-size').textContent = `${Math.round(computedSize)}px`;
             }
         }
@@ -797,31 +623,12 @@
             const id = selectedBlock.dataset.dragId;
             if (!blockTransforms[id]) blockTransforms[id] = { x: 0, y: 0 };
             const target = getPrimaryEditable(selectedBlock);
-            const currentSize = blockTransforms[id].fontSize || parseFloat(window.getComputedStyle(target).fontSize) || 20;
-            const nextSize = Math.max(10, Math.min(96, Math.round(currentSize + delta)));
+            if (!target) return;
+            const currentSize = blockTransforms[id].fontSize || parseFloat(window.getComputedStyle(target).fontSize) || 32;
+            const nextSize = Math.max(12, Math.min(96, Math.round(currentSize + delta)));
             blockTransforms[id].fontSize = nextSize;
             applyBlockTransform(selectedBlock);
             syncToolbarFromSelection();
-        }
-
-        function toggleFormatStyle(prop) {
-            if (!selectedBlock) return;
-            const id = selectedBlock.dataset.dragId;
-            if (!blockTransforms[id]) blockTransforms[id] = { x: 0, y: 0 };
-            const target = getPrimaryEditable(selectedBlock);
-            const style = window.getComputedStyle(target);
-
-            if (prop === 'bold') {
-                const isBold = blockTransforms[id].bold ?? (parseInt(style.fontWeight, 10) >= 600 || style.fontWeight === 'bold');
-                blockTransforms[id].bold = !isBold;
-            } else if (prop === 'italic') {
-                const isItalic = blockTransforms[id].italic ?? (style.fontStyle === 'italic');
-                blockTransforms[id].italic = !isItalic;
-            } else if (prop === 'underline') {
-                const isUnderline = blockTransforms[id].underline ?? style.textDecoration.includes('underline');
-                blockTransforms[id].underline = !isUnderline;
-            }
-            applyBlockTransform(selectedBlock);
         }
 
         function setTextAlign(align) {
@@ -850,9 +657,6 @@
                 el.style.fontSize = '';
                 el.style.color = '';
                 el.style.textAlign = '';
-                el.style.fontWeight = '';
-                el.style.fontStyle = '';
-                el.style.textDecoration = '';
                 el.classList.remove('custom-color');
             });
             syncToolbarFromSelection();
@@ -867,9 +671,6 @@
                     el.style.fontSize = '';
                     el.style.color = '';
                     el.style.textAlign = '';
-                    el.style.fontWeight = '';
-                    el.style.fontStyle = '';
-                    el.style.textDecoration = '';
                     el.classList.remove('custom-color');
                 });
             });
@@ -890,7 +691,7 @@
 
                     selectBlock(block, editable);
 
-                    if (handle || e.altKey) {
+                    if (handle || !editable || e.altKey) {
                         e.preventDefault();
                         if (editable) editable.blur();
                         dragState = {
@@ -931,83 +732,60 @@
             });
         }
 
-        function setCertType(type) {
-            currentType = type;
-            document.getElementById('type-speaker').className = type === 'speaker'
-                ? 'flex flex-col items-start p-3 rounded-xl border bg-amber-500/15 border-amber-500/60 text-white shadow-sm'
-                : 'flex flex-col items-start p-3 rounded-xl border bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60';
-            document.getElementById('type-participant').className = type === 'participant'
-                ? 'flex flex-col items-start p-3 rounded-xl border bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm'
-                : 'flex flex-col items-start p-3 rounded-xl border bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60';
-
-            applyTypeDefaults();
-            updateCertificate();
-        }
-
-        function setText(id, value) {
-            const el = document.getElementById(id);
-            if (el && document.activeElement !== el) el.textContent = value;
-        }
-
-        function applyTypeDefaults() {
-            const speaker = currentType === 'speaker';
-            document.getElementById('cert-sub-title').textContent = speaker ? 'OF APPRECIATION' : 'OF PARTICIPATION';
-        }
-
         function updateCertificate() {
-            const val = id => document.getElementById(id).value;
+            const recipientEl = document.getElementById('cert-recipient');
+            const val = document.getElementById('input-recipient').value.trim().toUpperCase();
+            if (recipientEl && document.activeElement !== recipientEl) {
+                recipientEl.textContent = val || 'NAME';
+            }
 
-            setText('cert-intro-line', val('input-intro').trim());
-            setText('cert-recipient', val('input-recipient').trim().toUpperCase() || 'NAME');
-            setText('cert-citation', val('input-citation').trim());
-            setText('cert-event-line', val('input-event-line').trim());
-            setText('cert-date', val('input-date').trim());
-            setText('cert-location', val('input-location').trim());
-            setText('cert-sig1-name', val('input-sig1-name').toUpperCase());
-            setText('cert-sig1-title', val('input-sig1-title').toUpperCase());
-            setText('cert-sig2-name', val('input-sig2-name').toUpperCase());
-            setText('cert-sig2-title', val('input-sig2-title').toUpperCase());
-            setText('cert-footer', [val('input-guild').trim(), val('input-cert-id').trim()].filter(Boolean).join(' \u2022 '));
+            // Auto-scale slightly if name is extra long so it stays inside the horizontal line
+            if (recipientEl && !blockTransforms['recipient-block']?.fontSize) {
+                const len = (val || 'NAME').length;
+                if (len > 30) {
+                    recipientEl.style.fontSize = '18px';
+                } else if (len > 22) {
+                    recipientEl.style.fontSize = '23px';
+                } else {
+                    recipientEl.style.fontSize = '32px';
+                }
+            }
         }
 
         function setupEditableCert() {
-            const sheet = document.getElementById('certificate-sheet');
-            sheet.querySelectorAll('[contenteditable="true"]').forEach(el => {
-                el.addEventListener('keydown', e => {
-                    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
-                });
-                el.addEventListener('paste', e => {
+            const el = document.getElementById('cert-recipient');
+            if (!el) return;
+
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
                     e.preventDefault();
-                    const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\s*\n\s*/g, ' ');
-                    document.execCommand('insertText', false, text);
-                });
-                el.addEventListener('input', () => {
-                    if (el.id === 'cert-footer') {
-                        const raw = el.textContent.trim();
-                        const parts = raw.split(/\s*\u2022\s*/);
-                        if (parts.length > 1) {
-                            document.getElementById('input-cert-id').value = parts.pop();
-                            document.getElementById('input-guild').value = parts.join(' \u2022 ');
-                        } else {
-                            document.getElementById('input-cert-id').value = raw;
-                        }
-                        return;
-                    }
-                    const target = el.dataset.sync;
-                    if (target) {
-                        document.getElementById(target).value = el.textContent;
-                    }
-                });
-                el.addEventListener('blur', () => { if (el.dataset.sync || el.id === 'cert-footer') updateCertificate(); });
+                    el.blur();
+                }
+            });
+
+            el.addEventListener('paste', e => {
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\s*\n\s*/g, ' ');
+                document.execCommand('insertText', false, text);
+            });
+
+            el.addEventListener('input', () => {
+                document.getElementById('input-recipient').value = el.textContent;
+            });
+
+            el.addEventListener('blur', () => {
+                updateCertificate();
             });
         }
 
-        function generateCertId() {
-            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-            let rand = '';
-            for (let i = 0; i < 8; i++) rand += chars.charAt(Math.floor(Math.random() * chars.length));
-            document.getElementById('input-cert-id').value = rand;
-            updateCertificate();
+        function handleTemplateUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('cert-bg-img').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         function handleSignatureUpload(slot, event) {
@@ -1037,6 +815,13 @@
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        function clearSignature(slot) {
+            const targetImg = document.getElementById(`cert-sig${slot}-img`);
+            targetImg.src = '';
+            targetImg.classList.add('hidden');
+            document.getElementById(`upload-sig${slot}`).value = '';
         }
 
         function toggleBatchModal(open) {
@@ -1096,7 +881,13 @@
                 clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
                 clone.querySelectorAll('.drag-handle-pill').forEach(el => el.remove());
                 const recipient = clone.querySelector('[data-sync="input-recipient"]');
-                if (recipient) recipient.textContent = name.toUpperCase();
+                if (recipient) {
+                    const upper = name.toUpperCase();
+                    recipient.textContent = upper;
+                    if (!blockTransforms['recipient-block']?.fontSize) {
+                        recipient.style.fontSize = upper.length > 30 ? '18px' : upper.length > 22 ? '23px' : '32px';
+                    }
+                }
                 page.appendChild(clone);
                 container.appendChild(page);
             });
@@ -1113,17 +904,13 @@
         window.addEventListener('beforeprint', buildBatchPrint);
         window.addEventListener('afterprint', cleanupBatchPrint);
 
-        function printCertificate() { window.print(); }
+        function printCertificate() {
+            selectBlock(null);
+            window.print();
+        }
 
         function resetDefaults() {
-            document.getElementById('input-intro').value = 'This certificate is proudly presented to';
             document.getElementById('input-recipient').value = 'NAME';
-            document.getElementById('input-citation').value = 'in grateful recognition of invaluable participation and attendance in';
-            document.getElementById('input-event-line').value = 'CYBERCRAFT: Cybersecurity Edition – Survive the Night, Secure Your Bytes';
-            document.getElementById('input-guild').value = 'CYBERCRAFT • CYBERSECURITY EDITION • SERVICE LEARNING';
-            document.getElementById('input-date').value = 'December 7, 2026 8:00 AM - 12:00 NN';
-            document.getElementById('input-location').value = 'Tanghalang Julian Felipe (TJF)';
-            document.getElementById('input-cert-id').value = 'REF-2026-7842';
             updateCertificate();
         }
     </script>
