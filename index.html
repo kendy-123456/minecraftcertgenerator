@@ -79,7 +79,7 @@
             -webkit-text-fill-color: currentColor;
         }
 
-        /* Positioned directly above the signature/recipient line in PARTICIPATION (1).jpg */
+        /* Positioned directly above the recipient line in both templates */
         .cert-recipient-zone {
             position: absolute;
             top: 356px;
@@ -220,7 +220,6 @@
                 box-shadow: none !important;
             }
 
-            /* Break out of flex layout so preview doesn't shrink or offset */
             body > div {
                 display: block !important;
                 width: 297mm !important;
@@ -251,7 +250,6 @@
                 width: 1122.52px !important;
                 height: 793.7px !important;
                 transform-origin: top left !important;
-                /* Exact scale factor: 297mm (1122.52px) -> fills full A4 sheet cleanly */
                 transform: scale(1) !important;
                 margin: 0 !important;
                 padding: 0 !important;
@@ -342,10 +340,31 @@
         <aside class="no-print w-full lg:w-[390px] xl:w-[420px] bg-[#0B1120] border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col lg:h-[calc(100vh-4rem)] overflow-y-auto shrink-0">
             <div class="p-5 space-y-5">
 
-                <!-- 01 // RECIPIENT NAME -->
-                <div class="space-y-3">
+                <!-- 01 // CERTIFICATE TYPE TEMPLATE -->
+                <div class="space-y-2">
+                    <label class="block font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">01 // Certificate Type</label>
+                    <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-[#111827] border border-slate-800">
+                        <button id="type-appreciation" onclick="setCertType('appreciation')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 cursor-pointer">
+                            <div class="flex items-center justify-between w-full mb-1">
+                                <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono-tech font-bold text-[10px]">APPRECIATION</span>
+                                <i data-lucide="mic-2" class="w-4 h-4 text-amber-400"></i>
+                            </div>
+                            <span class="text-xs font-bold leading-tight">APPRECIATION (1).jpg</span>
+                        </button>
+                        <button id="type-participation" onclick="setCertType('participation')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm cursor-pointer">
+                            <div class="flex items-center justify-between w-full mb-1">
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-tech font-bold text-[10px]">PARTICIPATION</span>
+                                <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <span class="text-xs font-bold leading-tight">PARTICIPATION (1).jpg</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 02 // RECIPIENT NAME -->
+                <div class="space-y-3 pt-3 border-t border-slate-800/80">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">01 // Recipient Name</span>
+                        <span class="font-mono-tech text-[11px] uppercase tracking-wider text-emerald-400">02 // Recipient Name</span>
                         <button onclick="resetDefaults()" class="text-[11px] font-mono-tech text-slate-400 hover:text-amber-400 cursor-pointer">Reset Name</button>
                     </div>
 
@@ -356,15 +375,6 @@
                     </div>
                 </div>
 
-                <!-- 02 // CERTIFICATE TEMPLATE IMAGE -->
-                <div class="space-y-2.5 pt-3 border-t border-slate-800/80">
-                    <span class="block font-mono-tech text-[11px] uppercase tracking-wider text-emerald-400">02 // Certificate Background</span>
-                    <label for="upload-bg-template" class="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-xl bg-[#111827] hover:bg-slate-800 border border-dashed border-emerald-500/40 text-emerald-300 font-mono-tech text-xs cursor-pointer transition-all">
-                        <i data-lucide="image" class="w-4 h-4"></i> Swap Template Image (Optional)
-                    </label>
-                    <input id="upload-bg-template" type="file" accept="image/*" onchange="handleTemplateUpload(event)" class="hidden">
-                </div>
-
                 <!-- 03 // OPTIONAL E-SIGNATURES -->
                 <div class="space-y-3 pt-3 border-t border-slate-800/80">
                     <span class="block font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">03 // Optional E-Signature Overlay</span>
@@ -372,7 +382,7 @@
                     <div class="p-3 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
                         <div class="flex items-center justify-between">
                             <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Left Signatory (Ms. Marivic R. Mitschek)</p>
-                            <button type="button" onclick="clearSignature(1)" class="text-[10px] font-mono-tech text-rose-400 hover:underline">Clear</button>
+                            <button type="button" onclick="clearSignature(1)" class="text-[10px] font-mono-tech text-rose-400 hover:underline cursor-pointer">Clear</button>
                         </div>
                         <label for="upload-sig1" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-amber-500/40 text-amber-300 font-mono-tech text-[11px] cursor-pointer">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature 1
@@ -383,7 +393,7 @@
                     <div class="p-3 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
                         <div class="flex items-center justify-between">
                             <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Right Signatory (Ms. Roda N. Sanares)</p>
-                            <button type="button" onclick="clearSignature(2)" class="text-[10px] font-mono-tech text-rose-400 hover:underline">Clear</button>
+                            <button type="button" onclick="clearSignature(2)" class="text-[10px] font-mono-tech text-rose-400 hover:underline cursor-pointer">Clear</button>
                         </div>
                         <label for="upload-sig2" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-emerald-500/40 text-emerald-300 font-mono-tech text-[11px] cursor-pointer">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature 2
@@ -455,7 +465,6 @@
 
             <div id="scale-wrapper" class="origin-top transition-transform duration-150">
                 <div id="certificate-sheet" class="certificate-canvas shadow-2xl select-none relative">
-                    <!-- Uses your complete certificate template -->
                     <img id="cert-bg-img" src="PARTICIPATION.webp" alt="Certificate Background Template" class="cert-bg-template" />
 
                     <!-- RECIPIENT NAME ONLY (Same font & gradient design as image_e9b0e0.png) -->
@@ -522,6 +531,12 @@
     </div>
 
     <script>
+        const TEMPLATES = {
+            appreciation: 'APPRECIATION.webp',
+            participation: 'PARTICIPATION.webp'
+        };
+
+        let currentType = 'participation';
         let batchList = [];
         let batchIndex = 0;
         let selectedBlock = null;
@@ -532,6 +547,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            applyTypeTemplate();
             updateCertificate();
             setupEditableCert();
             setupDragAndFormat();
@@ -560,6 +576,28 @@
             wrapper.style.transform = `scale(${scale})`;
             wrapper.style.height = `${baseHeight * scale}px`;
             wrapper.style.width = `${baseWidth * scale}px`;
+        }
+
+        function setCertType(type) {
+            if (!TEMPLATES[type]) return;
+            currentType = type;
+
+            document.getElementById('type-appreciation').className = type === 'appreciation'
+                ? 'flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-amber-500/15 border-amber-500/60 text-white shadow-sm cursor-pointer'
+                : 'flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 cursor-pointer';
+
+            document.getElementById('type-participation').className = type === 'participation'
+                ? 'flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm cursor-pointer'
+                : 'flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 cursor-pointer';
+
+            applyTypeTemplate();
+        }
+
+        function applyTypeTemplate() {
+            const bgImg = document.getElementById('cert-bg-img');
+            if (bgImg) {
+                bgImg.src = TEMPLATES[currentType] || TEMPLATES.participation;
+            }
         }
 
         function applyBlockTransform(block) {
@@ -659,6 +697,7 @@
                 el.style.textAlign = '';
                 el.classList.remove('custom-color');
             });
+            updateCertificate();
             syncToolbarFromSelection();
         }
 
@@ -674,6 +713,7 @@
                     el.classList.remove('custom-color');
                 });
             });
+            updateCertificate();
             syncToolbarFromSelection();
         }
 
@@ -739,7 +779,6 @@
                 recipientEl.textContent = val || 'NAME';
             }
 
-            // Auto-scale slightly if name is extra long so it stays inside the horizontal line
             if (recipientEl && !blockTransforms['recipient-block']?.fontSize) {
                 const len = (val || 'NAME').length;
                 if (len > 30) {
@@ -776,16 +815,6 @@
             el.addEventListener('blur', () => {
                 updateCertificate();
             });
-        }
-
-        function handleTemplateUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                document.getElementById('cert-bg-img').src = e.target.result;
-            };
-            reader.readAsDataURL(file);
         }
 
         function handleSignatureUpload(slot, event) {
