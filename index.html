@@ -26,7 +26,7 @@
 
         .font-mc-heading {
             font-family: var(--font-pixel-title);
-            line-height: 1.35;
+            line-height: 1.25;
             image-rendering: pixelated;
         }
 
@@ -40,16 +40,16 @@
             font-family: var(--font-mono);
         }
 
-        /* ISO A4 Landscape: 297mm x 210mm */
+        /* ISO A4 Landscape: 297mm x 210mm (1122.52px x 793.7px at 96dpi) */
         .certificate-canvas {
-            width: 297mm;
-            height: 210mm;
+            width: 1122.52px;
+            height: 793.7px;
             position: relative;
             overflow: hidden;
             box-sizing: border-box;
             flex-shrink: 0;
             background-color: #EADCB9;
-            color: #1F2937;
+            color: #1F1D1B;
         }
 
         .cert-bg-template {
@@ -63,78 +63,206 @@
             z-index: 0;
         }
 
-        /* Role Badge */
-        .cert-top-right-role {
-            position: absolute;
-            top: 161px;
-            left: 902px;
-            transform: translateY(-50%);
-            white-space: nowrap;
-            z-index: 12;
-            background-color: #261C12;
-            border: 2px solid #6E472B;
-            padding: 4px 8px;
-            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        .pixel-title-main {
+            font-family: var(--font-pixel-title);
+            font-size: 36px;
+            letter-spacing: 0.06em;
+            background: linear-gradient(180deg, #D6C345 0%, #74A832 52%, #296B25 84%, #0C1C4A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2.5px 2.5px 0px #1C1917);
+            line-height: 1.15;
         }
 
-        /* Title Zone */
+        .pixel-title-main.custom-color {
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .pixel-title-sub {
+            font-family: var(--font-pixel-title);
+            font-size: 16px;
+            letter-spacing: 0.06em;
+            background: linear-gradient(180deg, #D6C345 0%, #74A832 54%, #296B25 84%, #0C1C4A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 0px #1C1917);
+            line-height: 1.25;
+        }
+
+        .pixel-title-sub.custom-color {
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .pixel-recipient-name {
+            font-family: var(--font-pixel-title);
+            font-size: 27px;
+            letter-spacing: 0.05em;
+            background: linear-gradient(180deg, #F4861C 0%, #F8B62B 55%, #FCE359 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2.5px 2.5px 0px #291D12);
+            line-height: 1.25;
+        }
+
+        .pixel-recipient-name.custom-color {
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            -webkit-text-fill-color: currentColor;
+        }
+
         .cert-title-zone {
             position: absolute;
-            top: 270px;
-            left: 95px;
-            right: 95px;
+            top: 220px;
+            left: 140px;
+            right: 140px;
             z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 19px;
+        }
+
+        .cert-intro-zone {
+            position: absolute;
+            top: 320px;
+            left: 200px;
+            right: 200px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
             text-align: center;
         }
 
-        /* Body Zone */
-        .cert-body-zone {
+        .cert-recipient-zone {
             position: absolute;
-            top: 312px;
-            bottom: 222px;
-            left: 135px;
-            right: 135px;
+            top: 360px;
+            left: 185px;
+            right: 185px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cert-details-zone {
+            position: absolute;
+            top: 424px;
+            left: 185px;
+            right: 185px;
             z-index: 10;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
             text-align: center;
         }
 
-        /* Signatories Zone */
+        .cert-footer-zone {
+            position: absolute;
+            top: 536px;
+            left: 220px;
+            right: 220px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
         .cert-signatories-zone {
             position: absolute;
-            bottom: 140px;
-            left: 200px;
-            right: 200px;
+            top: 580px;
+            left: 195px;
+            right: 195px;
             z-index: 10;
         }
 
-        .cert-top-right-role.is-off { display: none; }
+        /* Draggable + Editable Blocks */
+        .cert-draggable {
+            position: relative;
+            z-index: 10;
+            transition: box-shadow 0.12s ease;
+        }
 
-        /* Editable text on the certificate */
+        .cert-draggable:hover {
+            outline: 1px dashed rgba(122, 73, 36, 0.55);
+            outline-offset: 3px;
+        }
+
+        .cert-draggable.is-selected {
+            outline: 1.5px solid rgba(41, 107, 37, 0.9);
+            outline-offset: 3px;
+            z-index: 20;
+        }
+
+        .cert-draggable.is-dragging {
+            cursor: grabbing !important;
+            outline: 2px solid #F4861C !important;
+            outline-offset: 3px;
+            z-index: 30;
+        }
+
+        .drag-handle-pill {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            align-items: center;
+            gap: 3px;
+            padding: 1px 6px;
+            border-radius: 5px;
+            background: #0F172A;
+            color: #FCE359;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            line-height: 1.15;
+            cursor: grab;
+            user-select: none;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            pointer-events: auto;
+        }
+
+        .cert-draggable:hover .drag-handle-pill,
+        .cert-draggable.is-selected .drag-handle-pill,
+        .cert-draggable.is-dragging .drag-handle-pill {
+            display: inline-flex;
+        }
+
         .certificate-canvas [contenteditable="true"] {
             -webkit-user-select: text;
             user-select: text;
             cursor: text;
             outline: none;
         }
-        .certificate-canvas [contenteditable="true"]:hover {
-            outline: 1px dashed rgba(110, 71, 43, 0.55);
-            outline-offset: 2px;
-        }
         .certificate-canvas [contenteditable="true"]:focus {
-            outline: 1px solid rgba(21, 128, 61, 0.8);
-            outline-offset: 2px;
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.22);
         }
+
         @media print {
             .certificate-canvas [contenteditable="true"],
             .certificate-canvas [contenteditable="true"]:hover,
-            .certificate-canvas [contenteditable="true"]:focus {
+            .certificate-canvas [contenteditable="true"]:focus,
+            .cert-draggable,
+            .cert-draggable:hover,
+            .cert-draggable.is-selected {
                 outline: none !important;
                 background: none !important;
+                box-shadow: none !important;
+            }
+            .drag-handle-pill,
+            #floating-format-bar {
+                display: none !important;
             }
         }
 
@@ -192,7 +320,6 @@
             }
         }
 
-        /* Batch printing: one certificate per page */
         #print-batch { display: none; }
         @media print {
             html.printing-batch, body.printing-batch {
@@ -225,12 +352,17 @@
             </div>
             <div>
                 <span class="font-mc-heading text-white text-xs sm:text-sm">CYBERCRAFT CERTIFICATE STUDIO</span>
-                <p class="text-[11px] text-slate-400 hidden md:block">Balanced Spacing &bull; ISO A4 Landscape</p>
+                <p class="text-[11px] text-slate-400 hidden md:block">Drag, Edit &amp; Format &bull; ISO A4 Landscape</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-            <button onclick="toggleBatchModal(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-all">
+            <button onclick="resetLayoutAndStyles()" title="Reset dragged positions and text styles" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111827] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium transition-all cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span class="hidden md:inline">Reset Layout</span>
+            </button>
+
+            <button onclick="toggleBatchModal(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-all cursor-pointer">
                 <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>
                 <span class="hidden md:inline">Batch List</span>
                 <span id="batch-count-badge" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 font-mono-tech text-[10px]">0</span>
@@ -254,14 +386,14 @@
                 <div class="space-y-2">
                     <label class="block font-mono-tech text-[11px] uppercase tracking-wider text-amber-400">01 // Certificate Quest Type</label>
                     <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-[#111827] border border-slate-800">
-                        <button id="type-speaker" onclick="setCertType('speaker')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-amber-500/15 border-amber-500/60 text-white shadow-sm">
+                        <button id="type-speaker" onclick="setCertType('speaker')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
                             <div class="flex items-center justify-between w-full mb-1">
                                 <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono-tech font-bold text-[10px]">SPEAKER</span>
                                 <i data-lucide="mic-2" class="w-4 h-4 text-amber-400"></i>
                             </div>
                             <span class="text-xs font-bold leading-tight">Certificate of Appreciation</span>
                         </button>
-                        <button id="type-participant" onclick="setCertType('participant')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                        <button id="type-participant" onclick="setCertType('participant')" class="flex flex-col items-start p-3 rounded-xl border transition-all text-left bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm">
                             <div class="flex items-center justify-between w-full mb-1">
                                 <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-tech font-bold text-[10px]">PLAYER</span>
                                 <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
@@ -271,7 +403,6 @@
                     </div>
                 </div>
 
-
                 <!-- 02 // EDITABLE CERTIFICATE TEXT -->
                 <div class="space-y-3.5 pt-2 border-t border-slate-800/80">
                     <div class="flex items-center justify-between">
@@ -280,32 +411,29 @@
                     </div>
 
                     <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Presentation Line</label>
+                        <input id="input-intro" type="text" value="This certificate is proudly presented to" oninput="updateCertificate()" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                    </div>
+
+                    <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1">Recipient Full Name</label>
-                        <input id="input-recipient" type="text" placeholder="Enter recipient full name" value="Recipient Name" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white font-medium">
+                        <input id="input-recipient" type="text" placeholder="Enter recipient full name" value="NAME" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white font-medium uppercase">
                     </div>
 
                     <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label id="label-topic" class="block text-xs font-medium text-slate-300">Event / Seminar Title (Boxed)</label>
-                            <span id="badge-topic-opt" class="font-mono-tech text-[10px] text-amber-400">Highlighted Box</span>
-                        </div>
-                        <input id="input-topic" type="text" value="CYBERCRAFT: Cybersecurity Edition - Service Learning Seminar" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Citation Intro Line</label>
+                        <input id="input-citation" type="text" value="in grateful recognition of invaluable participation and attendance in" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Theme / Tagline Highlight</label>
-                        <input id="input-event" type="text" value="Survive the Night, Secure Your Bytes-held," oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Guild / Host Organization</label>
-                        <input id="input-guild" type="text" value="CYBERCRAFT • CYBERSECURITY EDITION • SERVICE LEARNING" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Event &amp; Theme Line</label>
+                        <input id="input-event-line" type="text" value="CYBERCRAFT: Cybersecurity Edition – Survive the Night, Secure Your Bytes" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Date &amp; Time</label>
-                            <input id="input-date" type="text" value="December 7, 2026 (8:00 AM - 12:00 NN)" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                            <input id="input-date" type="text" value="December 7, 2026 8:00 AM - 12:00 NN" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1">Biome / Venue</label>
@@ -314,11 +442,16 @@
                     </div>
 
                     <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Guild / Host Organization</label>
+                        <input id="input-guild" type="text" value="CYBERCRAFT • CYBERSECURITY EDITION • SERVICE LEARNING" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white">
+                    </div>
+
+                    <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="block text-xs font-medium text-slate-300">Quest Serial ID</label>
                             <button onclick="generateCertId()" type="button" class="text-[10px] font-mono-tech text-cyan-400 hover:text-cyan-300">Randomize ID</button>
                         </div>
-                        <input id="input-cert-id" type="text" value="MC-SPK-2026-1207" oninput="updateCertificate()" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono-tech text-xs text-emerald-400">
+                        <input id="input-cert-id" type="text" value="abc12356" oninput="updateCertificate()" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono-tech text-xs text-emerald-400">
                     </div>
                 </div>
 
@@ -328,8 +461,8 @@
 
                     <div class="p-3.5 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
                         <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Signatory 01 (Left)</p>
-                        <input id="input-sig1-name" type="text" placeholder="Enter signatory 1 name" value="Signatory name" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
-                        <input id="input-sig1-title" type="text" placeholder="Enter signatory 1 title" value="Title" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
+                        <input id="input-sig1-name" type="text" placeholder="Enter signatory 1 name" value="MS. MARIVIC R. MITSCHEK" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
+                        <input id="input-sig1-title" type="text" placeholder="Enter signatory 1 title" value="DEAN, COLLEGE OF INFORMATION AND COMPUTER STUDIES" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
                         <label for="upload-sig1" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-amber-500/40 text-amber-300 font-mono-tech text-[11px] cursor-pointer">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature (Auto BG Remove)
                         </label>
@@ -338,8 +471,8 @@
 
                     <div class="p-3.5 rounded-xl bg-[#111827] border border-slate-800 space-y-2">
                         <p class="font-mono-tech text-[10px] text-slate-400 uppercase">Signatory 02 (Right)</p>
-                        <input id="input-sig2-name" type="text" placeholder="Enter signatory 2 name" value="signatory name" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
-                        <input id="input-sig2-title" type="text" placeholder="Enter signatory 2 title" value="title" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
+                        <input id="input-sig2-name" type="text" placeholder="Enter signatory 2 name" value="MS. RODA N. SANARES" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-white">
+                        <input id="input-sig2-title" type="text" placeholder="Enter signatory 2 title" value="DIRECTOR OF CDLM" oninput="updateCertificate()" class="w-full px-3 py-2 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-slate-300">
                         <label for="upload-sig2" class="flex items-center justify-center gap-2 w-full px-3 py-1.5 rounded-lg bg-[#1E293B] border border-dashed border-emerald-500/40 text-emerald-300 font-mono-tech text-[11px] cursor-pointer">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Signature (Auto BG Remove)
                         </label>
@@ -352,6 +485,56 @@
 
         <!-- CANVAS PREVIEW -->
         <main id="preview-viewport" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 overflow-auto relative min-h-[520px]">
+
+            <!-- Floating Text Format Toolbar -->
+            <div id="floating-format-bar" class="no-print hidden sticky top-2 z-40 mb-3 px-3 py-1.5 rounded-2xl bg-[#111827]/95 backdrop-blur-md border border-amber-400/40 shadow-2xl flex flex-wrap items-center gap-1.5 text-xs text-slate-200">
+                <span id="active-block-label" class="font-mono-tech text-[10px] text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">
+                    SELECTED
+                </span>
+
+                <button type="button" onclick="adjustSelectedFontSize(-2)" title="Decrease Font Size" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                </button>
+                <span id="fmt-font-size" class="font-mono-tech text-[11px] text-emerald-300 min-w-[38px] text-center">20px</span>
+                <button type="button" onclick="adjustSelectedFontSize(2)" title="Increase Font Size" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+
+                <button type="button" onclick="toggleFormatStyle('bold')" title="Bold" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="bold" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="toggleFormatStyle('italic')" title="Italic" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="italic" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="toggleFormatStyle('underline')" title="Underline" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="underline" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+
+                <button type="button" onclick="setTextAlign('left')" title="Align Left" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="setTextAlign('center')" title="Align Center" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="align-center" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="setTextAlign('right')" title="Align Right" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 cursor-pointer">
+                    <i data-lucide="align-right" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+
+                <label title="Text Color" class="flex items-center gap-1 px-1.5 py-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+                    <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <input id="fmt-color-picker" type="color" value="#7a4924" oninput="applyTextColor(this.value)" class="w-5 h-5 bg-transparent border-0 cursor-pointer">
+                </label>
+
+                <button type="button" onclick="resetSelectedBlock()" title="Reset This Block" class="px-2 py-1 rounded-lg hover:bg-rose-500/20 text-rose-300 font-mono-tech text-[10px] cursor-pointer">
+                    Reset
+                </button>
+            </div>
 
             <!-- Batch Queue Bar -->
             <div id="batch-navigator" class="no-print hidden mb-4 px-4 py-2 rounded-full bg-[#111827] border border-emerald-500/40 shadow-xl flex items-center gap-3">
@@ -372,74 +555,105 @@
 
             <div id="scale-wrapper" class="origin-top transition-transform duration-150">
                 <div id="certificate-sheet" class="certificate-canvas shadow-2xl select-none relative">
-                    <img src="bg2.webp" alt="Background Template" class="cert-bg-template" />
+                    <img src="PARTICIPATION.webp" alt="Background Template" class="cert-bg-template" />
 
                     <!-- TITLE ZONE -->
                     <div class="cert-title-zone">
-                        <h1 id="cert-main-title" contenteditable="true" spellcheck="false" class="font-mc-heading text-[20px] uppercase text-[#1F2937] tracking-wider">
-                            CERTIFICATE OF APPRECIATION
-                        </h1>
-                    </div>
+                        <div class="cert-draggable" data-drag-id="main-title" data-label="MAIN TITLE">
+                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                            <h1 id="cert-main-title" contenteditable="true" spellcheck="false" class="pixel-title-main uppercase">
+                                CERTIFICATE
+                            </h1>
+                        </div>
 
-                    <!-- BODY ZONE -->
-                    <div class="cert-body-zone">
-                        <p contenteditable="true" spellcheck="false" class="font-mc-text text-base uppercase text-[#374151]">
-                           This certification is proudly presented to
-                        </p>
-
-                        <div class="w-full max-w-xl pb-1 border-b-2 border-[#6E472B]">
-                            <h2 id="cert-recipient" data-sync="input-recipient" contenteditable="true" spellcheck="false" class="font-mc-text text-[38px] font-bold leading-none text-[#111827]">
-                                Recipient Name
+                        <div class="cert-draggable" data-drag-id="sub-title" data-label="SUBTITLE">
+                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                            <h2 id="cert-sub-title" contenteditable="true" spellcheck="false" class="pixel-title-sub uppercase">
+                                OF PARTICIPATION
                             </h2>
                         </div>
+                    </div>
 
-                        <p id="cert-citation" contenteditable="true" spellcheck="false" class="font-mc-text text-[19px] max-w-2xl text-[#1F2937] leading-snug">
-                            in grateful recognition of invaluable participation and attendance in
-                        </p>
-
-                        <div id="cert-topic-box" class="px-5 py-1 bg-[#E6D6AE]/90 border-2 border-[#6E472B] max-w-2xl">
-                            <p id="cert-topic" data-sync="input-topic" contenteditable="true" spellcheck="false" class="font-mc-text text-[18px] font-bold text-[#111827]">
-                                &ldquo;CYBERCRAFT: Cybersecurity Edition - Service Learning Seminar&rdquo;
+                    <!-- INTRO LINE ZONE -->
+                    <div class="cert-intro-zone">
+                        <div class="cert-draggable" data-drag-id="intro-line" data-label="PRESENTED TO BOX">
+                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                            <p id="cert-intro-line" data-sync="input-intro" contenteditable="true" spellcheck="false" class="font-mc-text text-[21px] text-[#4A4642]">
+                                This certificate is proudly presented to
                             </p>
                         </div>
+                    </div>
 
-                        <p class="font-mc-text text-[18px] max-w-2xl text-[#1F2937] leading-snug">
-                            <strong id="cert-event" data-sync="input-event" contenteditable="true" spellcheck="false" class="text-[#15803D]">Survive the Night, Secure Your Bytes-held,</strong> on <span id="cert-date" data-sync="input-date" contenteditable="true" spellcheck="false" class="underline">December 7, 2026 (8:00 AM - 12:00 NN)</span> at <span id="cert-location" data-sync="input-location" contenteditable="true" spellcheck="false" class="underline">Tanghalang Julian Felipe (TJF)</span>.
-                        </p>
+                    <!-- RECIPIENT NAME ZONE -->
+                    <div class="cert-recipient-zone">
+                        <div class="cert-draggable w-full pb-2.5 border-b-[1.5px] border-[#6E472B]" data-drag-id="recipient-block" data-label="RECIPIENT NAME">
+                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                            <h2 id="cert-recipient" data-sync="input-recipient" contenteditable="true" spellcheck="false" class="pixel-recipient-name uppercase">
+                                NAME
+                            </h2>
+                        </div>
+                    </div>
 
-                        <p id="cert-footer" contenteditable="true" spellcheck="false" class="font-mc-text text-xs uppercase tracking-wider text-[#4B5563]"></p>
+                    <!-- CITATION & EVENT DETAILS ZONE -->
+                    <div class="cert-details-zone">
+                        <div class="cert-draggable space-y-1 max-w-3xl" data-drag-id="event-block" data-label="EVENT DETAILS">
+                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                            <p id="cert-citation" data-sync="input-citation" contenteditable="true" spellcheck="false" class="font-mc-text text-[20px] text-[#1F1D1B]">
+                                in grateful recognition of invaluable participation and attendance in
+                            </p>
+
+                            <p id="cert-event-line" data-sync="input-event-line" contenteditable="true" spellcheck="false" class="font-mc-text text-[21px] font-bold text-[#7A4924]">
+                                CYBERCRAFT: Cybersecurity Edition – Survive the Night, Secure Your Bytes
+                            </p>
+
+                            <p id="cert-schedule-line" class="font-mc-text text-[20px] text-[#1F1D1B]">
+                                held on <strong id="cert-date" data-sync="input-date" contenteditable="true" spellcheck="false" class="text-[#7A4924] font-bold">December 7, 2026 8:00 AM - 12:00 NN</strong> at <strong id="cert-location" data-sync="input-location" contenteditable="true" spellcheck="false" class="text-[#7A4924] font-bold">Tanghalang Julian Felipe (TJF)</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER / SERIAL ID ZONE -->
+                    <div class="cert-footer-zone">
+                        <div class="cert-draggable" data-drag-id="footer-line" data-label="FOOTER / ID">
+                            <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                            <p id="cert-footer" contenteditable="true" spellcheck="false" class="font-mc-text text-[12px] tracking-wider text-[#4A4642]">
+                                CYBERCRAFT &bull; CYBERSECURITY EDITION &bull; SERVICE LEARNING &bull; abc12356
+                            </p>
+                        </div>
                     </div>
 
                     <!-- SIGNATORIES ZONE -->
                     <div class="cert-signatories-zone">
-                        <div class="grid grid-cols-12 items-end gap-8">
-                            <div class="col-span-5 text-center">
-                                <div class="h-14 flex items-end justify-center overflow-visible mb-1">
+                        <div class="grid grid-cols-12 items-end gap-12">
+                            <div class="col-span-5 text-center cert-draggable" data-drag-id="sig1-block" data-label="SIGNATORY 01">
+                                <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                                <div class="h-10 flex items-end justify-center overflow-visible mb-0.5">
                                     <img
                                         id="cert-sig1-img"
                                         alt="Signature 1"
-                                        class="sig-img-render hidden max-h-14 w-auto object-contain"
+                                        class="sig-img-render hidden max-h-10 w-auto object-contain"
                                     />
                                 </div>
-                                <div class="border-t-2 border-[#5A381E] pt-1">
-                                    <p id="cert-sig1-name" data-sync="input-sig1-name" contenteditable="true" spellcheck="false" class="font-mc-text text-base font-bold text-[#111827]">Signatory name</p>
-                                    <p id="cert-sig1-title" data-sync="input-sig1-title" contenteditable="true" spellcheck="false" class="font-mc-text text-xs text-[#4B5563]">Title</p>
+                                <div class="border-t-[1.5px] border-[#5A381E] pt-1">
+                                    <p id="cert-sig1-name" data-sync="input-sig1-name" contenteditable="true" spellcheck="false" class="font-mc-text text-[17px] font-bold text-[#1F1D1B] uppercase">MS. MARIVIC R. MITSCHEK</p>
+                                    <p id="cert-sig1-title" data-sync="input-sig1-title" contenteditable="true" spellcheck="false" class="font-mc-text text-[12px] text-[#4A4642] uppercase">DEAN, COLLEGE OF INFORMATION AND COMPUTER STUDIES</p>
                                 </div>
                             </div>
 
                             <div class="col-span-2"></div>
 
-                            <div class="col-span-5 text-center">
-                                <div class="h-14 flex items-end justify-center overflow-visible mb-1">
+                            <div class="col-span-5 text-center cert-draggable" data-drag-id="sig2-block" data-label="SIGNATORY 02">
+                                <span class="drag-handle-pill"><i data-lucide="grip-horizontal" class="w-3 h-3"></i> DRAG</span>
+                                <div class="h-10 flex items-end justify-center overflow-visible mb-0.5">
                                     <img
                                         id="cert-sig2-img"
                                         alt="Signature 2"
-                                        class="sig-img-render hidden max-h-14 w-auto object-contain"
+                                        class="sig-img-render hidden max-h-10 w-auto object-contain"
                                     />
                                 </div>
-                                <div class="border-t-2 border-[#5A381E] pt-1">
-                                    <p id="cert-sig2-name" data-sync="input-sig2-name" contenteditable="true" spellcheck="false" class="font-mc-text text-base font-bold text-[#111827]">signatory name</p>
-                                    <p id="cert-sig2-title" data-sync="input-sig2-title" contenteditable="true" spellcheck="false" class="font-mc-text text-xs text-[#4B5563]">title</p>
+                                <div class="border-t-[1.5px] border-[#5A381E] pt-1">
+                                    <p id="cert-sig2-name" data-sync="input-sig2-name" contenteditable="true" spellcheck="false" class="font-mc-text text-[17px] font-bold text-[#1F1D1B] uppercase">MS. RODA N. SANARES</p>
+                                    <p id="cert-sig2-title" data-sync="input-sig2-title" contenteditable="true" spellcheck="false" class="font-mc-text text-[12px] text-[#4A4642] uppercase">DIRECTOR OF CDLM</p>
                                 </div>
                             </div>
                         </div>
@@ -466,7 +680,7 @@
                 </button>
             </div>
             <div class="p-5 space-y-4">
-                <textarea id="batch-textarea" rows="5" 
+                <textarea id="batch-textarea" rows="5" placeholder="Enter one name per line..."
                     class="w-full p-3 rounded-xl bg-[#0B1120] border border-slate-700 focus:border-amber-400 focus:outline-none font-mono-tech text-xs text-slate-200"></textarea>
                 <div class="flex justify-end gap-2">
                     <button onclick="toggleBatchModal(false)" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-xs text-slate-300">Cancel</button>
@@ -477,19 +691,33 @@
     </div>
 
     <script>
-        let currentType = 'speaker';
+        let currentType = 'participant';
         let batchList = [];
         let batchIndex = 0;
+        let selectedBlock = null;
+        let activeEditableTarget = null;
+        let dragState = null;
+
+        const blockTransforms = {};
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             applyTypeDefaults();
             updateCertificate();
             setupEditableCert();
+            setupDragAndFormat();
             fitCertificateToViewport();
         });
 
         window.addEventListener('resize', fitCertificateToViewport);
+
+        function getCanvasScale() {
+            const viewport = document.getElementById('preview-viewport');
+            const sheet = document.getElementById('certificate-sheet');
+            if (!viewport || !sheet) return 1;
+            const baseWidth = sheet.offsetWidth || 1122.52;
+            return Math.min(1, Math.max(0.28, (viewport.clientWidth - 32) / baseWidth));
+        }
 
         function fitCertificateToViewport() {
             const viewport = document.getElementById('preview-viewport');
@@ -497,10 +725,210 @@
             const sheet = document.getElementById('certificate-sheet');
             if (!viewport || !wrapper || !sheet) return;
 
-            const scale = Math.min(1, Math.max(0.28, (viewport.clientWidth - 32) / 1122.52));
+            const baseWidth = sheet.offsetWidth || 1122.52;
+            const baseHeight = sheet.offsetHeight || 793.7;
+            const scale = getCanvasScale();
             wrapper.style.transform = `scale(${scale})`;
-            wrapper.style.height = `${793.7 * scale}px`;
-            wrapper.style.width = `${1122.52 * scale}px`;
+            wrapper.style.height = `${baseHeight * scale}px`;
+            wrapper.style.width = `${baseWidth * scale}px`;
+        }
+
+        function applyBlockTransform(block) {
+            const id = block.dataset.dragId;
+            if (!id) return;
+            if (!blockTransforms[id]) {
+                blockTransforms[id] = { x: 0, y: 0, fontSize: null, color: null, align: null, bold: null, italic: null, underline: null };
+            }
+            const t = blockTransforms[id];
+            block.style.transform = `translate(${t.x}px, ${t.y}px)`;
+
+            if (t.align) {
+                block.style.textAlign = t.align;
+            }
+
+            const editables = block.querySelectorAll('[contenteditable="true"]');
+            editables.forEach(el => {
+                if (t.fontSize) el.style.fontSize = `${t.fontSize}px`;
+                if (t.color) {
+                    el.classList.add('custom-color');
+                    el.style.color = t.color;
+                }
+                if (t.align) el.style.textAlign = t.align;
+                if (t.bold !== null) el.style.fontWeight = t.bold ? '700' : '400';
+                if (t.italic !== null) el.style.fontStyle = t.italic ? 'italic' : 'normal';
+                if (t.underline !== null) el.style.textDecoration = t.underline ? 'underline' : 'none';
+            });
+        }
+
+        function getPrimaryEditable(block) {
+            if (!block) return null;
+            if (activeEditableTarget && block.contains(activeEditableTarget)) return activeEditableTarget;
+            return block.querySelector('[contenteditable="true"]');
+        }
+
+        function syncToolbarFromSelection() {
+            const bar = document.getElementById('floating-format-bar');
+            if (!selectedBlock) {
+                bar.classList.add('hidden');
+                return;
+            }
+            bar.classList.remove('hidden');
+            document.getElementById('active-block-label').textContent = selectedBlock.dataset.label || 'SELECTED';
+
+            const target = getPrimaryEditable(selectedBlock);
+            if (target) {
+                const computedSize = parseFloat(window.getComputedStyle(target).fontSize) || 20;
+                document.getElementById('fmt-font-size').textContent = `${Math.round(computedSize)}px`;
+            }
+        }
+
+        function selectBlock(block, editableEl = null) {
+            document.querySelectorAll('.cert-draggable').forEach(b => b.classList.remove('is-selected'));
+            selectedBlock = block;
+            activeEditableTarget = editableEl || (block ? block.querySelector('[contenteditable="true"]') : null);
+            if (selectedBlock) {
+                selectedBlock.classList.add('is-selected');
+            }
+            syncToolbarFromSelection();
+        }
+
+        function adjustSelectedFontSize(delta) {
+            if (!selectedBlock) return;
+            const id = selectedBlock.dataset.dragId;
+            if (!blockTransforms[id]) blockTransforms[id] = { x: 0, y: 0 };
+            const target = getPrimaryEditable(selectedBlock);
+            const currentSize = blockTransforms[id].fontSize || parseFloat(window.getComputedStyle(target).fontSize) || 20;
+            const nextSize = Math.max(10, Math.min(96, Math.round(currentSize + delta)));
+            blockTransforms[id].fontSize = nextSize;
+            applyBlockTransform(selectedBlock);
+            syncToolbarFromSelection();
+        }
+
+        function toggleFormatStyle(prop) {
+            if (!selectedBlock) return;
+            const id = selectedBlock.dataset.dragId;
+            if (!blockTransforms[id]) blockTransforms[id] = { x: 0, y: 0 };
+            const target = getPrimaryEditable(selectedBlock);
+            const style = window.getComputedStyle(target);
+
+            if (prop === 'bold') {
+                const isBold = blockTransforms[id].bold ?? (parseInt(style.fontWeight, 10) >= 600 || style.fontWeight === 'bold');
+                blockTransforms[id].bold = !isBold;
+            } else if (prop === 'italic') {
+                const isItalic = blockTransforms[id].italic ?? (style.fontStyle === 'italic');
+                blockTransforms[id].italic = !isItalic;
+            } else if (prop === 'underline') {
+                const isUnderline = blockTransforms[id].underline ?? style.textDecoration.includes('underline');
+                blockTransforms[id].underline = !isUnderline;
+            }
+            applyBlockTransform(selectedBlock);
+        }
+
+        function setTextAlign(align) {
+            if (!selectedBlock) return;
+            const id = selectedBlock.dataset.dragId;
+            if (!blockTransforms[id]) blockTransforms[id] = { x: 0, y: 0 };
+            blockTransforms[id].align = align;
+            applyBlockTransform(selectedBlock);
+        }
+
+        function applyTextColor(hexColor) {
+            if (!selectedBlock) return;
+            const id = selectedBlock.dataset.dragId;
+            if (!blockTransforms[id]) blockTransforms[id] = { x: 0, y: 0 };
+            blockTransforms[id].color = hexColor;
+            applyBlockTransform(selectedBlock);
+        }
+
+        function resetSelectedBlock() {
+            if (!selectedBlock) return;
+            const id = selectedBlock.dataset.dragId;
+            delete blockTransforms[id];
+            selectedBlock.style.transform = '';
+            selectedBlock.style.textAlign = '';
+            selectedBlock.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                el.style.fontSize = '';
+                el.style.color = '';
+                el.style.textAlign = '';
+                el.style.fontWeight = '';
+                el.style.fontStyle = '';
+                el.style.textDecoration = '';
+                el.classList.remove('custom-color');
+            });
+            syncToolbarFromSelection();
+        }
+
+        function resetLayoutAndStyles() {
+            Object.keys(blockTransforms).forEach(k => delete blockTransforms[k]);
+            document.querySelectorAll('.cert-draggable').forEach(block => {
+                block.style.transform = '';
+                block.style.textAlign = '';
+                block.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                    el.style.fontSize = '';
+                    el.style.color = '';
+                    el.style.textAlign = '';
+                    el.style.fontWeight = '';
+                    el.style.fontStyle = '';
+                    el.style.textDecoration = '';
+                    el.classList.remove('custom-color');
+                });
+            });
+            syncToolbarFromSelection();
+        }
+
+        function setupDragAndFormat() {
+            const blocks = document.querySelectorAll('.cert-draggable');
+
+            blocks.forEach(block => {
+                const id = block.dataset.dragId;
+                blockTransforms[id] = { x: 0, y: 0 };
+
+                block.addEventListener('mousedown', (e) => {
+                    if (e.button !== 0) return;
+                    const editable = e.target.closest('[contenteditable="true"]');
+                    const handle = e.target.closest('.drag-handle-pill');
+
+                    selectBlock(block, editable);
+
+                    if (handle || e.altKey) {
+                        e.preventDefault();
+                        if (editable) editable.blur();
+                        dragState = {
+                            block,
+                            startX: e.clientX,
+                            startY: e.clientY,
+                            origX: blockTransforms[id].x || 0,
+                            origY: blockTransforms[id].y || 0
+                        };
+                        block.classList.add('is-dragging');
+                    }
+                });
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!dragState) return;
+                const scale = getCanvasScale();
+                const dx = (e.clientX - dragState.startX) / scale;
+                const dy = (e.clientY - dragState.startY) / scale;
+                const id = dragState.block.dataset.dragId;
+                blockTransforms[id].x = Math.round(dragState.origX + dx);
+                blockTransforms[id].y = Math.round(dragState.origY + dy);
+                applyBlockTransform(dragState.block);
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!dragState) return;
+                dragState.block.classList.remove('is-dragging');
+                dragState = null;
+            });
+
+            document.addEventListener('click', (e) => {
+                const insideCert = e.target.closest('#certificate-sheet');
+                const insideBar = e.target.closest('#floating-format-bar');
+                if (!insideCert && !insideBar) {
+                    selectBlock(null);
+                }
+            });
         }
 
         function setCertType(type) {
@@ -511,13 +939,6 @@
             document.getElementById('type-participant').className = type === 'participant'
                 ? 'flex flex-col items-start p-3 rounded-xl border bg-emerald-500/15 border-emerald-500/60 text-white shadow-sm'
                 : 'flex flex-col items-start p-3 rounded-xl border bg-transparent border-transparent text-slate-400 hover:bg-slate-800/60';
-
-            const idInput = document.getElementById('input-cert-id');
-            if (type === 'participant' && idInput.value.startsWith('MC-SPK-')) {
-                idInput.value = idInput.value.replace('MC-SPK-', 'MC-PLY-');
-            } else if (type === 'speaker' && idInput.value.startsWith('MC-PLY-')) {
-                idInput.value = idInput.value.replace('MC-PLY-', 'MC-SPK-');
-            }
 
             applyTypeDefaults();
             updateCertificate();
@@ -530,30 +951,23 @@
 
         function applyTypeDefaults() {
             const speaker = currentType === 'speaker';
-            document.getElementById('cert-main-title').textContent = speaker ? 'CERTIFICATE OF APPRECIATION' : 'CERTIFICATE OF PARTICIPATION';
+            document.getElementById('cert-sub-title').textContent = speaker ? 'OF APPRECIATION' : 'OF PARTICIPATION';
         }
 
         function updateCertificate() {
             const val = id => document.getElementById(id).value;
-            const topic = val('input-topic').trim();
 
-            setText('cert-recipient', val('input-recipient').trim() || 'Recipient Name');
-            setText('cert-event', val('input-event').trim() || 'Survive the Night, Secure Your Bytes-held,');
+            setText('cert-intro-line', val('input-intro').trim());
+            setText('cert-recipient', val('input-recipient').trim().toUpperCase() || 'NAME');
+            setText('cert-citation', val('input-citation').trim());
+            setText('cert-event-line', val('input-event-line').trim());
             setText('cert-date', val('input-date').trim());
             setText('cert-location', val('input-location').trim());
-            setText('cert-sig1-name', val('input-sig1-name'));
-            setText('cert-sig1-title', val('input-sig1-title'));
-            setText('cert-sig2-name', val('input-sig2-name'));
-            setText('cert-sig2-title', val('input-sig2-title'));
+            setText('cert-sig1-name', val('input-sig1-name').toUpperCase());
+            setText('cert-sig1-title', val('input-sig1-title').toUpperCase());
+            setText('cert-sig2-name', val('input-sig2-name').toUpperCase());
+            setText('cert-sig2-title', val('input-sig2-title').toUpperCase());
             setText('cert-footer', [val('input-guild').trim(), val('input-cert-id').trim()].filter(Boolean).join(' \u2022 '));
-
-            const topicBox = document.getElementById('cert-topic-box');
-            if (topic) {
-                topicBox.classList.remove('hidden');
-                setText('cert-topic', `\u201C${topic}\u201D`);
-            } else {
-                topicBox.classList.add('hidden');
-            }
         }
 
         function setupEditableCert() {
@@ -568,24 +982,31 @@
                     document.execCommand('insertText', false, text);
                 });
                 el.addEventListener('input', () => {
+                    if (el.id === 'cert-footer') {
+                        const raw = el.textContent.trim();
+                        const parts = raw.split(/\s*\u2022\s*/);
+                        if (parts.length > 1) {
+                            document.getElementById('input-cert-id').value = parts.pop();
+                            document.getElementById('input-guild').value = parts.join(' \u2022 ');
+                        } else {
+                            document.getElementById('input-cert-id').value = raw;
+                        }
+                        return;
+                    }
                     const target = el.dataset.sync;
                     if (target) {
-                        let text = el.textContent;
-                        if (el.id === 'cert-topic') text = text.replace(/^[\u201C"\s]+|[\u201D"\s]+$/g, '');
-                        document.getElementById(target).value = text;
-                        if (el.id === 'cert-topic') {
-                            document.getElementById('cert-topic-box').classList.toggle('hidden', !document.getElementById('input-topic').value.trim());
-                        }
+                        document.getElementById(target).value = el.textContent;
                     }
                 });
-                el.addEventListener('blur', () => { if (el.dataset.sync) updateCertificate(); });
+                el.addEventListener('blur', () => { if (el.dataset.sync || el.id === 'cert-footer') updateCertificate(); });
             });
         }
 
         function generateCertId() {
-            const prefix = currentType === 'speaker' ? 'MC-SPK' : 'MC-PLY';
-            const rand = Math.floor(1000 + Math.random() * 9000);
-            document.getElementById('input-cert-id').value = `${prefix}-2026-${rand}`;
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let rand = '';
+            for (let i = 0; i < 8; i++) rand += chars.charAt(Math.floor(Math.random() * chars.length));
+            document.getElementById('input-cert-id').value = rand;
             updateCertificate();
         }
 
@@ -673,8 +1094,9 @@
                 clone.classList.remove('shadow-2xl');
                 clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
                 clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+                clone.querySelectorAll('.drag-handle-pill').forEach(el => el.remove());
                 const recipient = clone.querySelector('[data-sync="input-recipient"]');
-                if (recipient) recipient.textContent = name;
+                if (recipient) recipient.textContent = name.toUpperCase();
                 page.appendChild(clone);
                 container.appendChild(page);
             });
@@ -694,12 +1116,14 @@
         function printCertificate() { window.print(); }
 
         function resetDefaults() {
-            document.getElementById('input-recipient').value = 'Recipient Name';
-            document.getElementById('input-topic').value = 'CYBERCRAFT: Cybersecurity Edition - Service Learning Seminar';
-            document.getElementById('input-event').value = 'Survive the Night, Secure Your Bytes-held,';
+            document.getElementById('input-intro').value = 'This certificate is proudly presented to';
+            document.getElementById('input-recipient').value = 'NAME';
+            document.getElementById('input-citation').value = 'in grateful recognition of invaluable participation and attendance in';
+            document.getElementById('input-event-line').value = 'CYBERCRAFT: Cybersecurity Edition – Survive the Night, Secure Your Bytes';
             document.getElementById('input-guild').value = 'CYBERCRAFT • CYBERSECURITY EDITION • SERVICE LEARNING';
-            document.getElementById('input-date').value = 'December 7, 2026 (8:00 AM - 12:00 NN)';
+            document.getElementById('input-date').value = 'December 7, 2026 8:00 AM - 12:00 NN';
             document.getElementById('input-location').value = 'Tanghalang Julian Felipe (TJF)';
+            document.getElementById('input-cert-id').value = 'abc12356';
             updateCertificate();
         }
     </script>
